@@ -1,0 +1,262 @@
+/**
+ * ViewfinderHero — section layout for the camera hero.
+ * One grid, two breakpoints: mobile stacks (headline, viewfinder, copy,
+ * CTAs), desktop pairs a quiet editorial column with the viewfinder stage.
+ * Palette via tokens only: ink canvas, white, mist #A3A3A3 secondary copy,
+ * champagne structure marks.
+ */
+
+.vf {
+  position: relative;
+  background-color: var(--color-ink-950);
+  min-height: calc(100svh - 65px); /* fills the first screen below the navbar */
+  display: flex;
+  align-items: center;
+  padding: min(5rem, 7vw) 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .vf {
+    padding-inline: 2.5rem;
+  }
+}
+
+.vf__inner {
+  width: min(1260px, 100%);
+  margin-inline: auto;
+  display: grid;
+  align-items: start;
+  gap: 1.15rem;
+  grid-template-areas:
+    'eyebrow'
+    'heading'
+    'stage'
+    'copy'
+    'ctas'
+    'labels'
+    'scroll';
+}
+
+@media (min-width: 1024px) {
+  .vf__inner {
+    column-gap: clamp(3rem, 6vw, 6rem);
+    row-gap: 1.4rem;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    grid-template-areas:
+      'eyebrow stage'
+      'heading stage'
+      'copy    stage'
+      'ctas    stage'
+      'labels  stage'
+      'scroll  stage';
+    align-items: center;
+  }
+}
+
+/* ---- Eyebrow ------------------------------------------------------------- */
+
+.vf__eyebrow {
+  grid-area: eyebrow;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--color-champagne);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+}
+
+.vf__eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    var(--color-champagne),
+    transparent
+  );
+}
+
+/* ---- Headline ------------------------------------------------------------- */
+
+.vf__heading {
+  grid-area: heading;
+  margin: 0;
+  max-width: 15ch;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.2rem + 3.4vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.vf__heading em {
+  font-style: italic;
+  color: var(--color-champagne);
+}
+
+/* ---- Copy ----------------------------------------------------------------- */
+
+.vf__copy {
+  grid-area: copy;
+  margin-top: 0.4rem;
+}
+
+.vf__copy p {
+  margin: 0;
+  max-width: 44ch;
+  color: #a3a3a3;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* ---- CTAs ------------------------------------------------------------------ */
+
+.vf__ctas {
+  grid-area: ctas;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.vf__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.65rem;
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-align: center;
+  transition: background-color 200ms ease, color 200ms ease,
+    border-color 200ms ease;
+}
+
+.vf__cta--solid {
+  background: var(--color-champagne);
+  color: var(--color-ink-950);
+}
+
+.vf__cta--solid:hover,
+.vf__cta--solid:focus-visible {
+  background: #ffffff;
+}
+
+.vf__cta--ghost {
+  border: 1px solid color-mix(in oklab, var(--color-champagne) 45%, transparent);
+  color: var(--color-champagne);
+}
+
+.vf__cta--ghost:hover,
+.vf__cta--ghost:focus-visible {
+  background: color-mix(in oklab, var(--color-champagne) 12%, transparent);
+  border-color: var(--color-champagne);
+}
+
+.vf__cta:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
+/* ---- Service labels --------------------------------------------------------- */
+
+.vf__labels {
+  grid-area: labels;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vf__label {
+  padding-inline: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+}
+
+.vf__label + .vf__label {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.vf__label:first-child {
+  padding-left: 0;
+}
+
+/* ---- Scroll cue -------------------------------------------------------------- */
+
+.vf__scroll {
+  grid-area: scroll;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  color: #a3a3a3;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transition: color 200ms ease;
+}
+
+.vf__scroll:hover,
+.vf__scroll:focus-visible {
+  color: var(--color-champagne);
+}
+
+.vf__scroll:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+.vf__scroll svg {
+  animation: vf-scroll-nudge 2.4s ease-in-out infinite;
+}
+
+@keyframes vf-scroll-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ---- Stage -------------------------------------------------------------------- */
+
+.vf__stage {
+  grid-area: stage;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .vf__stage {
+    justify-self: end;
+    width: min(100%, 540px);
+  }
+}
+
+/* ---- Reduced motion ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .vf__scroll svg {
+    animation: none;
+  }
+}

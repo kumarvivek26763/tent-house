@@ -1,0 +1,617 @@
+/*
+ * Contact & Booking — editorial two-column: business information (photo +
+ * contact rows + WhatsApp area) left, enquiry form right. Palette via the
+ * shared tokens only: ink canvas, blush copy, champagne accents, Cormorant
+ * display type. Inputs keep the quiet dark look with champagne focus.
+ */
+
+.cb {
+  position: relative;
+  background-color: var(--color-ink-950);
+  color: var(--color-blush-200);
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+.cb__inner {
+  width: min(76rem, 100% - clamp(2.75rem, 8vw, 7rem));
+  margin-inline: auto;
+}
+
+/* Section header */
+
+.cb__header {
+  max-width: 46rem;
+}
+
+.cb__rule {
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  transform-origin: left center;
+  background: linear-gradient(to right, var(--color-champagne), transparent);
+}
+
+.cb__eyebrow {
+  margin-top: 1rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+.cb__heading {
+  margin-top: 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  line-height: 1.08;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.cb__heading-line {
+  display: block;
+  overflow: hidden;
+}
+
+.cb__heading-line-inner {
+  display: block;
+}
+
+.cb__copy {
+  margin-top: 1.15rem;
+  max-width: 56ch;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.78;
+  color: #a3a3a3;
+}
+
+.cb__supporting {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  color: rgba(163, 163, 163, 0.7);
+}
+
+/* Two-column composition */
+
+.cb__grid {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+/* Left column — photograph + contact rows */
+
+.cb__information {
+  min-width: 0;
+}
+
+.cb__figure-wrap {
+  margin: 0;
+}
+
+.cb__figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 4 / 3;
+}
+
+.cb__figure-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cb__figure-caption {
+  margin-top: 0.8rem;
+  font-size: 0.6875rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  color: rgba(163, 163, 163, 0.6);
+}
+
+.cb__contact-list {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.cb__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.9rem, 2vw, 1.25rem);
+  padding-block: clamp(1rem, 2vw, 1.35rem);
+}
+
+.cb__contact-item + .cb__contact-item {
+  border-top: 1px solid
+    color-mix(in oklab, var(--color-blush-200) 10%, transparent);
+}
+
+.cb__contact-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid
+    color-mix(in oklab, var(--color-champagne) 40%, transparent);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--color-champagne);
+}
+
+.cb__contact-icon-svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.cb__contact-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cb__contact-label {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(163, 163, 163, 0.75);
+}
+
+.cb__contact-value {
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-blush-200);
+}
+
+.cb__contact-link {
+  text-decoration: none;
+  color: var(--color-blush-200);
+  font-size: 1.0125rem;
+  letter-spacing: 0.01em;
+  transition: color 0.35s var(--ease-cinema);
+}
+
+.cb__contact-link:hover,
+.cb__contact-link:focus-visible {
+  color: var(--color-champagne);
+}
+
+.cb__contact-link:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.cb__address {
+  font-style: normal;
+  color: var(--color-blush-200);
+}
+
+.cb__directions {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-champagne);
+  border-bottom: 1px solid
+    color-mix(in oklab, var(--color-champagne) 40%, transparent);
+  padding-bottom: 0.2rem;
+  transition: border-color 0.35s var(--ease-cinema), color 0.35s var(--ease-cinema);
+}
+
+.cb__directions:hover,
+.cb__directions:focus-visible {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.cb__directions:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
+/* WhatsApp contact area */
+
+.cb__whatsapp-area {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-top: 1px solid
+    color-mix(in oklab, var(--color-blush-200) 10%, transparent);
+}
+
+.cb__whatsapp-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(163, 163, 163, 0.8);
+}
+
+.cb__whatsapp-title-icon {
+  width: 1rem;
+  height: 1rem;
+  /* WhatsApp green, kept subtle so it never fights the gold system */
+  color: color-mix(in oklab, #25d366 70%, var(--color-blush-200) 30%);
+}
+
+.cb__whatsapp-list {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.cb__whatsapp-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid
+    color-mix(in oklab, #25d366 35%, transparent);
+  background: rgb(255 255 255 / 0.02);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-blush-200);
+  transition: border-color 0.35s var(--ease-cinema), color 0.35s var(--ease-cinema);
+}
+
+.cb__whatsapp-option:hover,
+.cb__whatsapp-option:focus-visible {
+  border-color: #25d366;
+  color: #25d366;
+}
+
+.cb__whatsapp-option:focus-visible {
+  outline: 2px solid #25d366;
+  outline-offset: 3px;
+}
+
+.cb__whatsapp-arrow {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.cb__info-note {
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  padding-top: clamp(1.1rem, 2.4vw, 1.6rem);
+  border-top: 1px solid
+    color-mix(in oklab, var(--color-blush-200) 10%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  color: rgba(163, 163, 163, 0.7);
+}
+
+/* Right column — booking form */
+
+.cb__form-panel {
+  min-width: 0;
+  background: rgb(255 255 255 / 0.02);
+  border: 1px solid
+    color-mix(in oklab, var(--color-blush-200) 10%, transparent);
+  border-radius: 12px;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+}
+
+.cb__form-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cb__form-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.cb__form-support {
+  font-size: 0.8125rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #a3a3a3;
+}
+
+.cb__form-grid {
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.35rem) clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+.cb__field {
+  min-width: 0;
+}
+
+/* Full-width fields: location + message span both lanes */
+.cb__field:has(#CB-eventLocation),
+.cb__field:has(#CB-message) {
+  grid-column: 1 / -1;
+}
+
+.cb__label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(163, 163, 163, 0.85);
+}
+
+.cb__label-optional {
+  margin-left: 0.5rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: rgba(163, 163, 163, 0.55);
+}
+
+.cb__input {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.8rem 0.95rem;
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 300;
+  color: var(--color-blush-200);
+  background: rgb(10 7 8 / 0.55);
+  border: 1px solid
+    color-mix(in oklab, var(--color-blush-200) 16%, transparent);
+  border-radius: 8px;
+  transition: border-color 0.35s var(--ease-cinema);
+}
+
+.cb__input::placeholder {
+  color: rgba(163, 163, 163, 0.5);
+}
+
+.cb__input:hover {
+  border-color: color-mix(in oklab, var(--color-champagne) 30%, transparent);
+}
+
+.cb__input:focus-visible {
+  outline: none;
+  border-color: var(--color-champagne);
+  box-shadow: 0 0 0 1px var(--color-champagne);
+}
+
+.cb__select {
+  appearance: none;
+  background-image: none;
+  /* custom caret so the control reads intentional, not default */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23C9A96E' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+  padding-right: 2.6rem;
+}
+
+.cb__select option {
+  background-color: var(--color-ink-900);
+  color: var(--color-blush-200);
+}
+
+.cb__textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
+.cb__field.has-error .cb__input {
+  border-color: rgb(224 152 152 / 0.75);
+}
+
+.cb__error {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgb(224 152 152);
+}
+
+/* Actions */
+
+.cb__actions {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.cb__submit {
+  position: relative;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.8rem;
+  border: 1px solid color-mix(in oklab, var(--color-champagne) 45%, transparent);
+  border-radius: 2px;
+  background: none;
+  color: var(--color-champagne);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.45s var(--ease-cinema);
+}
+
+.cb__submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-champagne);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-cinema);
+}
+
+.cb__submit:hover,
+.cb__submit:focus-visible {
+  color: var(--color-ink-950);
+}
+
+.cb__submit:hover::before,
+.cb__submit:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.cb__submit:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
+.cb__submit-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.cb__whatsapp-continue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.cb__continue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, #25d366 35%, transparent);
+  background: rgb(255 255 255 / 0.02);
+  color: var(--color-blush-200);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.35s var(--ease-cinema), color 0.35s var(--ease-cinema);
+}
+
+.cb__continue:hover,
+.cb__continue:focus-visible {
+  border-color: #25d366;
+  color: #25d366;
+}
+
+.cb__continue:focus-visible {
+  outline: 2px solid #25d366;
+  outline-offset: 3px;
+}
+
+.cb__continue-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.cb__form-status {
+  min-height: 1.2rem;
+  font-size: 0.8125rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-champagne);
+}
+
+.cb__actions-note {
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(163, 163, 163, 0.65);
+}
+
+/* Responsive */
+
+@media (max-width: 1023px) {
+  .cb__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(2.25rem, 5vw, 3rem);
+  }
+
+  /* Form first on touch devices could hijack the scroll from the header;
+     keep information first so the section reads as printed on paper. */
+  .cb__header {
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .cb__form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .cb__figure {
+    aspect-ratio: 16 / 10;
+  }
+
+  .cb__whatsapp-list,
+  .cb__whatsapp-continue {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cb__whatsapp-option,
+  .cb__continue {
+    justify-content: space-between;
+  }
+
+  .cb__continue {
+    justify-content: center;
+  }
+
+  .cb__submit {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+/* Reduced motion: static rows, no gold-sweep, no color morph */
+
+@media (prefers-reduced-motion: reduce) {
+  .cb__submit::before,
+  .cb__submit,
+  .cb__submit-icon,
+  .cb__contact-link,
+  .cb__whatsapp-option,
+  .cb__continue,
+  .cb__input {
+    transition: none;
+  }
+}

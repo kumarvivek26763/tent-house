@@ -1,0 +1,251 @@
+/*
+ * Why Choose Us — editorial two-column: header + photograph left, numbered
+ * feature list right. Palette via the shared tokens only: ink canvas, blush
+ * copy, champagne accents, Cormorant display type. No card chrome — rows
+ * are separated by hairlines so the list reads as one composed unit.
+ */
+
+.wcu {
+  position: relative;
+  background-color: var(--color-ink-950);
+  color: var(--color-blush-200);
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+.wcu__inner {
+  width: min(76rem, 100% - clamp(2.75rem, 8vw, 7rem));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.wcu__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Header */
+
+.wcu__header {
+  max-width: 30rem;
+}
+
+.wcu__rule {
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  transform-origin: left center;
+  background: linear-gradient(to right, var(--color-champagne), transparent);
+}
+
+.wcu__eyebrow {
+  margin-top: 1rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+.wcu__heading {
+  margin-top: 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.wcu__heading-line {
+  display: block;
+  overflow: hidden;
+}
+
+.wcu__heading-line-inner {
+  display: block;
+}
+
+.wcu__copy {
+  margin-top: 1.15rem;
+  max-width: 50ch;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.78;
+  color: #a3a3a3;
+}
+
+/* Supporting photograph */
+
+.wcu__figure-wrap {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.wcu__figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 4 / 5;
+}
+
+.wcu__figure-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wcu__figure-caption {
+  margin-top: 0.9rem;
+  font-size: 0.6875rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: rgba(163, 163, 163, 0.6);
+}
+
+/* Feature list */
+
+.wcu__features {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wcu__feature {
+  position: relative;
+}
+
+.wcu__feature + .wcu__feature {
+  border-top: 1px solid
+    color-mix(in oklab, var(--color-blush-200) 10%, transparent);
+}
+
+/* Gold hairline that draws across the row on hover */
+
+.wcu__feature::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(to right, var(--color-champagne), transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s var(--ease-cinema);
+  pointer-events: none;
+}
+
+.wcu__feature:hover::after {
+  transform: scaleX(1);
+}
+
+.wcu__feature-inner {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+  align-items: center;
+  padding-block: clamp(1.35rem, 2.6vw, 1.9rem);
+}
+
+.wcu__feature-num {
+  align-self: start;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: rgba(201, 169, 110, 0.38);
+}
+
+.wcu__feature-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(2.4rem, 3.2vw, 2.75rem);
+  height: clamp(2.4rem, 3.2vw, 2.75rem);
+  border-radius: 999px;
+  border: 1px solid
+    color-mix(in oklab, var(--color-champagne) 40%, transparent);
+  background: rgb(255 255 255 / 0.03);
+}
+
+.wcu__feature-icon-svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: currentColor;
+}
+
+.wcu__feature-body {
+  min-width: 0;
+}
+
+.wcu__feature-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.wcu__feature-copy {
+  margin-top: 0.55rem;
+  max-width: 46ch;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #a3a3a3;
+}
+
+/* Responsive */
+
+@media (max-width: 1023px) {
+  .wcu__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(2.25rem, 5vw, 3rem);
+  }
+
+  .wcu__header {
+    max-width: 38rem;
+  }
+
+  .wcu__figure {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 520px) {
+  .wcu__feature-inner {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+
+  /* On narrow screens the number sits inline with the icon ring and the
+     body takes the remaining lane. */
+  .wcu__feature-num {
+    align-self: center;
+    font-size: 1.5rem;
+    min-width: 2.1rem;
+  }
+
+  .wcu__figure {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Reduced motion: static rows, no hairline sweep, no image drift */
+
+@media (prefers-reduced-motion: reduce) {
+  .wcu__feature::after {
+    transition: none;
+  }
+
+  .wcu__feature:hover::after {
+    transform: none;
+  }
+}

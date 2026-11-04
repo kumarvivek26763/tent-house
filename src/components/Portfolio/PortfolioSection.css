@@ -1,0 +1,421 @@
+/*
+ * Portfolio — editorial header, filter bar, columns-based masonry grid and
+ * the on-demand lightbox. Palette strictly via the shared token set: ink
+ * canvas, blush copy, champagne accents, Cormorant display type.
+ */
+
+.portfolio {
+  position: relative;
+  background-color: var(--color-ink-950);
+  color: var(--color-blush-200);
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+.portfolio__inner {
+  width: min(76rem, 100% - clamp(2.75rem, 8vw, 7rem));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+/* Header */
+
+.portfolio__header {
+  max-width: 46rem;
+}
+
+.portfolio__rule {
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  transform-origin: left center;
+  background: linear-gradient(to right, var(--color-champagne), transparent);
+}
+
+.portfolio__eyebrow {
+  margin-top: 1rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+.portfolio__heading {
+  margin-top: 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.12;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.portfolio__heading-line {
+  display: block;
+}
+
+.portfolio__lead {
+  margin-top: 1.15rem;
+  max-width: 58ch;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.78;
+  color: #a3a3a3;
+}
+
+/* Filters */
+
+.portfolio__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.4rem, 1.5vw, 1.1rem);
+  border-block: 1px solid rgba(201, 169, 110, 0.18);
+  padding-block: 0.9rem;
+}
+
+.portfolio__filter {
+  position: relative;
+  padding: 0.35rem 0.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-blush-300);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.35s ease;
+}
+
+.portfolio__filter:hover,
+.portfolio__filter:focus-visible,
+.portfolio__filter.is-active {
+  color: var(--color-champagne);
+}
+
+.portfolio__filter:focus-visible {
+  outline: 1px solid var(--color-champagne);
+  outline-offset: 0.35rem;
+}
+
+.portfolio__filter-line {
+  position: absolute;
+  right: 0;
+  bottom: -0.9rem;
+  left: 0;
+  height: 1px;
+  background: var(--color-champagne);
+}
+
+/* Masonry grid — CSS columns keep the editorial stagger without JS layout */
+
+.portfolio__grid {
+  columns: 1;
+  column-gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.portfolio__item {
+  break-inside: avoid;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+.portfolio__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  text-align: left;
+}
+
+.portfolio__card:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
+.portfolio__card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio__card:hover .portfolio__card-img,
+.portfolio__card:focus-visible .portfolio__card-img {
+  transform: scale(1.05);
+}
+
+.portfolio__card-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 7, 8, 0.82) 0%,
+    rgba(10, 7, 8, 0.25) 40%,
+    transparent 68%
+  );
+  opacity: 0.85;
+  transition: opacity 0.5s ease;
+}
+
+.portfolio__card:hover .portfolio__card-shade,
+.portfolio__card:focus-visible .portfolio__card-shade {
+  opacity: 1;
+}
+
+.portfolio__card-type {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 99px;
+  border: 1px solid rgba(201, 169, 110, 0.45);
+  background: rgba(10, 7, 8, 0.55);
+  backdrop-filter: blur(4px);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+.portfolio__card-type.is-video {
+  border-color: rgba(201, 169, 110, 0.8);
+  background: rgba(201, 169, 110, 0.16);
+}
+
+.portfolio__card-caption {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.95rem;
+  left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.portfolio__card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #ffffff;
+  transform: translateY(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio__card-category {
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #a3a3a3;
+  opacity: 0.75;
+  transition: color 0.5s ease, opacity 0.5s ease;
+}
+
+.portfolio__card:hover .portfolio__card-title,
+.portfolio__card:focus-visible .portfolio__card-title {
+  transform: translateY(-0.2rem);
+}
+
+.portfolio__card:hover .portfolio__card-category,
+.portfolio__card:focus-visible .portfolio__card-category {
+  color: var(--color-champagne);
+  opacity: 1;
+}
+
+.portfolio__notice {
+  max-width: 62ch;
+  font-size: 0.6875rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: rgba(163, 163, 163, 0.65);
+}
+
+/* Lightbox */
+
+.portfolio__lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+.portfolio__lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 7, 8, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.portfolio__lightbox-panel {
+  position: relative;
+  width: min(64rem, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.portfolio__lightbox-stage {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.portfolio__lightbox-img {
+  max-height: min(72svh, 44rem);
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.portfolio__lightbox-video {
+  width: min(100%, 56rem);
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #000;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.portfolio__lightbox-close,
+.portfolio__lightbox-nav {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  background: rgba(10, 7, 8, 0.6);
+  color: var(--color-champagne);
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.portfolio__lightbox-close:hover,
+.portfolio__lightbox-nav:hover {
+  background: var(--color-champagne);
+  border-color: var(--color-champagne);
+  color: var(--color-ink-950);
+}
+
+.portfolio__lightbox-close:focus-visible,
+.portfolio__lightbox-nav:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
+.portfolio__lightbox-close {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.4rem;
+  z-index: 2;
+}
+
+.portfolio__lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.portfolio__lightbox-nav.is-prev {
+  left: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.portfolio__lightbox-nav.is-next {
+  right: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.portfolio__lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.portfolio__lightbox-kind {
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+.portfolio__lightbox-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.portfolio__lightbox-desc {
+  max-width: 56ch;
+  margin-inline: auto;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #a3a3a3;
+}
+
+/* Responsive refinement */
+
+@media (min-width: 640px) {
+  .portfolio__grid {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio__grid {
+    columns: 3;
+  }
+}
+
+@media (max-width: 639px) {
+  .portfolio__card-caption {
+    right: 0.8rem;
+    bottom: 0.75rem;
+    left: 0.8rem;
+  }
+
+  .portfolio__lightbox-panel {
+    padding-top: 2.2rem;
+  }
+}
+
+/* Honour reduced motion: static hover states, no card image drift */
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio__card-img,
+  .portfolio__card-title,
+  .portfolio__card-shade,
+  .portfolio__card-category {
+    transition: none;
+  }
+
+  .portfolio__card:hover .portfolio__card-img,
+  .portfolio__card:focus-visible .portfolio__card-img {
+    transform: none;
+  }
+}

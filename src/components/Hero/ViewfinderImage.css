@@ -1,0 +1,305 @@
+/**
+ * ViewfinderImage — the camera frame, chrome and AF brackets.
+ * BEM prefixes (vf__), palette exclusively via tokens: ink canvas, white,
+ * champagne accents; the REC dot's red is the single non-brand accent. All
+ * chrome sits at whisper opacity so the photograph stays the subject.
+ */
+
+.vf__figure {
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+  justify-items: center;
+}
+
+/* ---- Camera frame ------------------------------------------------------- */
+
+.vf__frame {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+  background-color: #120d0a;
+  touch-action: pan-y; /* mobile: horizontal drags steer the AF, vertical scrolling always stays free */
+  cursor: crosshair;
+}
+
+@media (min-width: 1024px) {
+  .vf__frame {
+    max-height: 82svh;
+  }
+}
+
+.vf__parallax,
+.vf__drift,
+.vf__img {
+  position: absolute;
+  inset: 0;
+}
+
+.vf__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%; /* keep the mandap low in frame while tracking */
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---- Autofocus brackets -------------------------------------------------- */
+
+.vf__af {
+  position: absolute;
+  z-index: 3;
+  width: 38%;
+  height: 30%;
+  pointer-events: none;
+}
+
+/* Plain-CSS centring layer: shifts the bracket box back by half its own size
+   so `left/top` on .vf__af can mean "centre of the brackets". Kept as a real
+   transform (not FM x/y) so its scale animation never overwrites it. */
+.vf__af-center {
+  position: absolute;
+  inset: 0;
+  transform: translate(-50%, -50%);
+}
+
+.vf__af-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.vf__af-lock {
+  position: absolute;
+  top: 7%;
+  right: 4%;
+  padding: 0.28em 0.55em;
+  border: 1px solid color-mix(in oklab, var(--color-champagne) 55%, transparent);
+  border-radius: 2px;
+  color: var(--color-champagne);
+  font-family: var(--font-sans);
+  font-size: clamp(9px, 0.75vw, 10px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.25;
+  transition: opacity 240ms ease;
+}
+
+.vf__af-lock[data-locked] {
+  opacity: 1;
+}
+
+.vf__af-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid rgba(255, 255, 255, 0.92);
+}
+
+.vf__af-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.vf__af-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.vf__af-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.vf__af-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+/* ---- Camera chrome ------------------------------------------------------- */
+
+.vf__chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Whisper scrim so the chrome stays legible over bright sky/sand without
+   ever occluding the photograph itself. */
+.vf__chrome::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 7, 8, 0.34),
+    transparent 24%,
+    transparent 78%,
+    rgba(10, 7, 8, 0.42)
+  );
+}
+
+.vf__chrome-top,
+.vf__chrome-bottom {
+  position: absolute;
+  left: 3.2rem;
+  right: 3.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vf__chrome-top {
+  top: 1.55rem;
+}
+
+.vf__chrome-bottom {
+  bottom: 1.55rem;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.vf__rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vf__rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #e0483e;
+  box-shadow: 0 0 6px rgba(224, 72, 62, 0.55);
+  animation: vf-rec-blink 1.7s ease-in-out infinite;
+}
+
+@keyframes vf-rec-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.vf__time {
+  margin-left: 0.65rem;
+  opacity: 0.9;
+}
+
+.vf__aperture {
+  justify-self: center;
+  opacity: 0.5;
+}
+
+.vf__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Static viewfinder corners of the whole frame. */
+
+.vf__corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 0 solid rgba(255, 255, 255, 0.55);
+}
+
+.vf__corner--tl {
+  top: 0.75rem;
+  left: 0.75rem;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.vf__corner--tr {
+  top: 0.75rem;
+  right: 0.75rem;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.vf__corner--bl {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.vf__corner--br {
+  bottom: 0.75rem;
+  right: 0.75rem;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+/* ---- Sample-media note --------------------------------------------------- */
+
+.vf__note {
+  max-width: 540px;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+@media (max-width: 519px) {
+  /* Small screens: drop the ornamental aperture, tighten the type so REC,
+     the timecode and 4K · 25P share one clean line each. */
+  .vf__aperture {
+    display: none;
+  }
+
+  .vf__chrome-top,
+  .vf__chrome-bottom {
+    left: 2.5rem;
+    right: 2.5rem;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .vf__chrome-top > * {
+    white-space: nowrap;
+  }
+
+  .vf__corner {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ---- Reduced motion ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .vf__rec-dot {
+    animation: none;
+  }
+}
