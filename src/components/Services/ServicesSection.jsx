@@ -5,6 +5,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { SERVICES } from './ServicesData.js'
 import ServiceCard from './ServiceCard.jsx'
 import ServiceDetail from './ServiceDetail.jsx'
+import { useLanguage } from '@/i18n/useLanguage'
 import './ServicesSection.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -19,6 +20,7 @@ gsap.registerPlugin(ScrollTrigger)
  *    indicator; no forced desktop-style pinning.
  */
 export default function ServicesSection() {
+  const { t } = useLanguage()
   const sectionRef = useRef(null)
   const viewportRef = useRef(null)
   const trackRef = useRef(null)
@@ -126,15 +128,9 @@ export default function ServicesSection() {
       >
         <div className="services__inner">
           <header className="services__header">
-            <p className="services__eyebrow">What we offer</p>
-            <h2 className="services__heading">
-              Every detail makes the celebration.
-            </h2>
-            <p className="services__copy">
-              From beautifully designed wedding venues to unforgettable
-              celebrations, we bring every event to life with creativity,
-              elegance and attention to detail.
-            </p>
+            <p className="services__eyebrow">{t.services.eyebrow}</p>
+            <h2 className="services__heading">{t.services.heading}</h2>
+            <p className="services__copy">{t.services.copy}</p>
           </header>
 
           <div ref={viewportRef} className="services__viewport">

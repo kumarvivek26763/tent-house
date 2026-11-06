@@ -1,3 +1,5 @@
+import { useLanguage } from '../../i18n/useLanguage'
+
 /**
  * FOOTER — BRAND COLUMN
  * Wordmark + tagline + short brand description, and the social row only
@@ -5,16 +7,13 @@
  * see the SOCIAL_LINKS note in Footer.jsx).
  */
 export default function FooterBrand({ socialLinks = [] }) {
+  const { t } = useLanguage()
+
   return (
     <div className="ft__band ft__brand">
       <p className="ft__wordmark">Vivek Tent House</p>
-      <p className="ft__tagline">
-        Creating beautiful spaces. Making celebrations unforgettable.
-      </p>
-      <p className="ft__description">
-        From elegant wedding decorations to grand event setups, we bring
-        creativity, quality, and care to every celebration.
-      </p>
+      <p className="ft__tagline">{t.footer.brandTagline}</p>
+      <p className="ft__description">{t.footer.brandDescription}</p>
 
       {socialLinks.length > 0 && (
         <div className="ft__social">

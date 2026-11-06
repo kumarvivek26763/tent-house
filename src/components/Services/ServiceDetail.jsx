@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { X, ArrowRight, Check } from 'lucide-react'
 import { getSmoothScroll } from '@/lib/smoothScroll.js'
+import { useLanguage } from '@/i18n/useLanguage'
 
 /**
  * Expanded service view. While it is mounted, page scrolling is frozen both
@@ -9,6 +10,9 @@ import { getSmoothScroll } from '@/lib/smoothScroll.js'
  * behind it keeps its exact scroll position for when it closes.
  */
 export default function ServiceDetail({ service, onClose }) {
+  const { t } = useLanguage()
+  const copy = t.services.items[service.id]
+
   useEffect(() => {
     const smooth = getSmoothScroll()
     smooth?.lenis.stop()
@@ -57,7 +61,7 @@ export default function ServiceDetail({ service, onClose }) {
             autoFocus
           >
             <X className="services__detail-close-icon" aria-hidden="true" />
-            <span className="sr-only">Close service details</span>
+            <span className="sr-only">{t.services.closeDetails}</span>
           </button>
         </div>
 
@@ -70,7 +74,7 @@ export default function ServiceDetail({ service, onClose }) {
               <img
                 className="services__detail-photo"
                 src={service.image}
-                alt={`${service.title} — full venue view`}
+                alt={t.services.fullVenueView(copy.title)}
                 loading="lazy"
                 decoding="async"
               />
@@ -82,7 +86,7 @@ export default function ServiceDetail({ service, onClose }) {
                   key={src + i}
                   className="services__detail-thumb"
                   src={src}
-                  alt={`${service.title}, gallery photograph ${i + 1}`}
+                  alt={t.services.galleryPhoto(copy.title, i + 1)}
                   loading="lazy"
                   decoding="async"
                 />
@@ -99,13 +103,13 @@ export default function ServiceDetail({ service, onClose }) {
               id={`service-title-${service.id}`}
               className="services__detail-title"
             >
-              {service.title}
+              {copy.title}
             </h3>
 
-            <p className="services__detail-copy">{service.description}</p>
+            <p className="services__detail-copy">{copy.description}</p>
 
             <ul className="services__detail-features">
-              {service.features.map((feature) => (
+              {copy.features.map((feature) => (
                 <li key={feature} className="services__detail-feature">
                   <Check
                     className="services__detail-feature-icon"
@@ -118,7 +122,7 @@ export default function ServiceDetail({ service, onClose }) {
 
             <div className="services__detail-actions">
               <a className="services__detail-cta" href="#contact">
-                Enquire now
+                {t.services.enquireNow}
                 <ArrowRight className="services__detail-cta-icon" aria-hidden="true" />
               </a>
             </div>

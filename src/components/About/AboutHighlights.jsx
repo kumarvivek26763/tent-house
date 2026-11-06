@@ -1,25 +1,11 @@
-const HIGHLIGHTS = [
-  {
-    index: '01',
-    title: 'Creative Designs',
-    text: 'Beautifully planned spaces that reflect the spirit of every celebration.',
-  },
-  {
-    index: '02',
-    title: 'Attention to Detail',
-    text: 'Thoughtful arrangements with a focus on quality and presentation.',
-  },
-  {
-    index: '03',
-    title: 'Memorable Celebrations',
-    text: "Creating beautiful environments for life's special occasions.",
-  },
-]
+import { useLanguage } from '@/i18n/useLanguage'
 
 export default function AboutHighlights() {
+  const { t } = useLanguage()
+
   return (
     <ul className="about__highlights" role="list">
-      {HIGHLIGHTS.map((item) => (
+      {t.about.highlights.map((item) => (
         <li key={item.index} className="about__highlight">
           <span className="about__highlight-index" aria-hidden="true">
             {item.index}

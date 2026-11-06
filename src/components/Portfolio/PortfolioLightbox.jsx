@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { getSmoothScroll } from '../../lib/smoothScroll'
+import { useLanguage } from '../../i18n/useLanguage'
 import PortfolioVideoPlayer from './PortfolioVideoPlayer'
 
 const panel = {
@@ -32,6 +33,8 @@ const media = {
  * button when it opens; the page behind is scroll-locked via Lenis.
  */
 export default function PortfolioLightbox({ item, onClose, onPrev, onNext }) {
+  const { t } = useLanguage()
+  const copy = t.portfolio.items[item.id]
   const closeRef = useRef(null)
 
   /* Scroll lock — identical approach to ServiceDetail: stop Lenis, freeze
@@ -67,7 +70,7 @@ export default function PortfolioLightbox({ item, onClose, onPrev, onNext }) {
       className="portfolio__lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={item.title}
+      aria-label={copy.title}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -91,7 +94,7 @@ export default function PortfolioLightbox({ item, onClose, onPrev, onNext }) {
           type="button"
           className="portfolio__lightbox-close"
           onClick={onClose}
-          aria-label="Close viewer"
+          aria-label={t.portfolio.lightboxClose}
         >
           <X size={20} strokeWidth={1.5} />
         </button>
@@ -104,7 +107,7 @@ export default function PortfolioLightbox({ item, onClose, onPrev, onNext }) {
               key={item.id}
               className="portfolio__lightbox-img"
               src={item.mediaUrl}
-              alt={item.alt || item.description}
+              alt={copy.description}
               variants={media}
               initial="hidden"
               animate="visible"
@@ -115,7 +118,7 @@ export default function PortfolioLightbox({ item, onClose, onPrev, onNext }) {
             type="button"
             className="portfolio__lightbox-nav is-prev"
             onClick={onPrev}
-            aria-label="Previous item"
+            aria-label={t.portfolio.previous}
           >
             <ChevronLeft size={22} strokeWidth={1.5} />
           </button>
@@ -123,7 +126,7 @@ export default function PortfolioLightbox({ item, onClose, onPrev, onNext }) {
             type="button"
             className="portfolio__lightbox-nav is-next"
             onClick={onNext}
-            aria-label="Next item"
+            aria-label={t.portfolio.next}
           >
             <ChevronRight size={22} strokeWidth={1.5} />
           </button>
@@ -131,10 +134,13 @@ export default function PortfolioLightbox({ item, onClose, onPrev, onNext }) {
 
         <figcaption className="portfolio__lightbox-meta">
           <span className="portfolio__lightbox-kind">
-            {item.category} — {item.type === 'video' ? 'Video' : 'Photograph'}
+            {t.portfolio.categories[item.category]} —{' '}
+            {item.type === 'video'
+              ? t.portfolio.kindVideo
+              : t.portfolio.kindPhoto}
           </span>
-          <h3 className="portfolio__lightbox-title">{item.title}</h3>
-          <p className="portfolio__lightbox-desc">{item.description}</p>
+          <h3 className="portfolio__lightbox-title">{copy.title}</h3>
+          <p className="portfolio__lightbox-desc">{copy.description}</p>
         </figcaption>
       </motion.figure>
     </motion.div>

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useLanguage } from '../../i18n/useLanguage'
 
 /**
  * WHY CHOOSE US — FEATURE ROW
@@ -9,6 +10,8 @@ import { motion } from 'framer-motion'
  * WhyChooseUsFeatures) so the two libraries never animate the same element.
  */
 export default function WhyChooseUsFeatureCard({ feature }) {
+  const { t } = useLanguage()
+  const copy = t.wcu.features[feature.id]
   const Icon = feature.icon
 
   return (
@@ -44,8 +47,8 @@ export default function WhyChooseUsFeatureCard({ feature }) {
         </motion.span>
 
         <div className="wcu__feature-body">
-          <h3 className="wcu__feature-title">{feature.title}</h3>
-          <p className="wcu__feature-copy">{feature.description}</p>
+          <h3 className="wcu__feature-title">{copy.title}</h3>
+          <p className="wcu__feature-copy">{copy.description}</p>
         </div>
       </div>
     </motion.li>

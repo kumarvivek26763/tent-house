@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useLanguage } from '../../i18n/useLanguage'
 
 const cardVariants = {
   hidden: { autoAlpha: 0, y: 28 },
@@ -16,6 +17,10 @@ const cardVariants = {
  * corner and the caption deepens on hover/focus.
  */
 export default function PortfolioCard({ item, onOpen, index }) {
+  const { t } = useLanguage()
+  const copy = t.portfolio.items[item.id]
+  const categoryLabel = t.portfolio.categories[item.category]
+
   return (
     <motion.li
       className="portfolio__item"
@@ -29,12 +34,16 @@ export default function PortfolioCard({ item, onOpen, index }) {
         type="button"
         className="portfolio__card"
         onClick={() => onOpen(index)}
-        aria-label={`${item.title} — open ${item.type === 'video' ? 'video player' : 'larger view'}`}
+        aria-label={
+          item.type === 'video'
+            ? t.portfolio.openVideo(copy.title)
+            : t.portfolio.openPhoto(copy.title)
+        }
       >
         <img
           className="portfolio__card-img"
           src={item.thumbnail}
-          alt={item.alt || item.description}
+          alt={copy.description}
           loading="lazy"
           decoding="async"
         />
@@ -42,11 +51,11 @@ export default function PortfolioCard({ item, onOpen, index }) {
         <span
           className={`portfolio__card-type${item.type === 'video' ? ' is-video' : ''}`}
         >
-          {item.type === 'video' ? 'Video' : 'Photo'}
+          {item.type === 'video' ? t.portfolio.video : t.portfolio.photo}
         </span>
         <span className="portfolio__card-caption">
-          <span className="portfolio__card-title">{item.title}</span>
-          <span className="portfolio__card-category">{item.category}</span>
+          <span className="portfolio__card-title">{copy.title}</span>
+          <span className="portfolio__card-category">{categoryLabel}</span>
         </span>
       </button>
     </motion.li>

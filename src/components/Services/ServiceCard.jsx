@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
+import { useLanguage } from '@/i18n/useLanguage'
 
 /**
  * One service card. The image panel carries a conditional layoutId so Framer
@@ -8,6 +9,9 @@ import { ArrowUpRight } from 'lucide-react'
  * shared element.
  */
 export default function ServiceCard({ service, active, onOpen }) {
+  const { t } = useLanguage()
+  const copy = t.services.items[service.id]
+
   return (
     <button
       type="button"
@@ -23,7 +27,7 @@ export default function ServiceCard({ service, active, onOpen }) {
         <img
           className="services__card-img"
           src={service.image}
-          alt={service.title}
+          alt={copy.title}
           loading="lazy"
           decoding="async"
         />
@@ -34,9 +38,9 @@ export default function ServiceCard({ service, active, onOpen }) {
         </span>
 
         <span className="services__card-caption">
-          <span className="services__card-title">{service.title}</span>
+          <span className="services__card-title">{copy.title}</span>
           <span className="services__card-cta">
-            Explore
+            {t.services.cardCta}
             <ArrowUpRight className="services__card-cta-icon" aria-hidden="true" />
           </span>
         </span>

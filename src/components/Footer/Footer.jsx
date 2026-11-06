@@ -7,6 +7,7 @@ import FooterNavigation from './FooterNavigation'
 import FooterServices from './FooterServices'
 import FooterContact from './FooterContact'
 import FooterBottom from './FooterBottom'
+import { useLanguage } from '../../i18n/useLanguage'
 import './Footer.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -29,6 +30,7 @@ const SOCIAL_LINKS = []
  * are not shared animation targets with any library).
  */
 export default function Footer() {
+  const { t } = useLanguage()
   const rootRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -68,9 +70,7 @@ export default function Footer() {
 
       <div className="ft__inner">
         <div className="ft__cta">
-          <p className="ft__cta-line">
-            Let&rsquo;s make your next celebration unforgettable.
-          </p>
+          <p className="ft__cta-line">{t.footer.ctaLine}</p>
           <motion.a
             className="ft__cta-button"
             href="#contact"
@@ -78,7 +78,7 @@ export default function Footer() {
             whileTap={{ scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 400, damping: 25 }}
           >
-            Plan Your Event
+            {t.footer.ctaButton}
           </motion.a>
         </div>
 

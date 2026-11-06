@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLanguage } from '../../i18n/useLanguage'
 import './WhyChooseUsSection.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -12,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger)
  * fades up. One timeline, triggered once — no scrub, no repeat.
  */
 export default function WhyChooseUsHeader() {
+  const { t } = useLanguage()
   const rootRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -53,25 +55,20 @@ export default function WhyChooseUsHeader() {
   return (
     <header ref={rootRef} className="wcu__header">
       <span aria-hidden="true" className="wcu__rule" />
-      <p className="wcu__eyebrow">Why Choose Us</p>
+      <p className="wcu__eyebrow">{t.wcu.eyebrow}</p>
       <h2 id="wcu-heading" className="wcu__heading">
         <span className="wcu__heading-line">
           <span className="wcu__heading-line-inner">
-            We don&rsquo;t just decorate.
+            {t.wcu.headingLines[0]}
           </span>
         </span>
         <span className="wcu__heading-line">
           <span className="wcu__heading-line-inner">
-            We create experiences.
+            {t.wcu.headingLines[1]}
           </span>
         </span>
       </h2>
-      <p className="wcu__copy">
-        Every celebration deserves something extraordinary. At Vivek Tent
-        House, we combine creative ideas, thoughtful planning, quality
-        decoration, and dedicated execution to transform your special
-        occasions into beautiful memories.
-      </p>
+      <p className="wcu__copy">{t.wcu.copy}</p>
     </header>
   )
 }

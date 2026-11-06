@@ -2,9 +2,12 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Menu } from "lucide-react";
+import { Menu, Moon, Sun } from "lucide-react";
 import { NAV_LINKS, SECTION_IDS } from "@/data/navigationData";
 import useActiveSection from "@/hooks/useActiveSection";
+import { useTheme } from "@/theme/useTheme";
+import { useLanguage } from "@/i18n/useLanguage";
+import { LanguageSelector } from "@/components/ui/language-selector";
 
 /**
  * BRAND LOGO
@@ -13,15 +16,17 @@ import useActiveSection from "@/hooks/useActiveSection";
  * distortion at every breakpoint: 46px mobile, 56px in the sheet, 64px on
  * the desktop bar.
  */
-const BrandLogo = ({ className, imgClass }) => (
+const BrandLogo = ({ className, imgClass }) => {
+  const { t } = useLanguage();
+  return (
   <a
     href="#home"
     className={cn("shrink-0", className)}
-    aria-label="Vivek Tent House — go to top"
+    aria-label={t.navbar.brandHome}
   >
     <img
       src="/Images/vivek-tent-house-logo.jpeg"
-      alt="Vivek Tent House"
+      alt={t.navbar.brandAlt}
       width={1600}
       height={1600}
       loading="eager"
@@ -29,11 +34,44 @@ const BrandLogo = ({ className, imgClass }) => (
       className={cn(imgClass, "object-contain")}
     />
   </a>
-);
+  );
+};
 
 /* Piece of the active state: the champagne hairline under the current item. */
 const linkUnderline =
   "data-[active=true]:after:absolute data-[active=true]:after:inset-x-3 data-[active=true]:after:-bottom-px data-[active=true]:after:h-px data-[active=true]:after:bg-champagne";
+
+/**
+ * THEME TOGGLE — optional Light Mode. Same ghost square as the mobile menu
+ * button so the bar reads as one family; shows Sun in dark (switch to light)
+ * and Moon in light (switch back). The rest of the navbar is untouched.
+ */
+function ThemeToggle({ className }) {
+  const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
+  const nextLabel =
+    theme === "dark" ? t.a11y.switchToLight : t.a11y.switchToDark;
+
+  return (
+    <Button
+      variant="ghost"
+      onClick={toggleTheme}
+      aria-label={nextLabel}
+      aria-pressed={theme === "light"}
+      title={nextLabel}
+      className={cn(
+        "h-9 w-9 shrink-0 px-0 text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-900",
+        className,
+      )}
+    >
+      {theme === "dark" ? (
+        <Sun className="h-[17px] w-[17px]" strokeWidth={1.75} />
+      ) : (
+        <Moon className="h-[17px] w-[17px]" strokeWidth={1.75} />
+      )}
+    </Button>
+  );
+}
 
 /**
  * NAVBAR — updated for the real site: actual section anchors, the shared
@@ -44,6 +82,7 @@ const linkUnderline =
 export function Navigation1() {
   const [open, setOpen] = useState(false);
   const active = useActiveSection(SECTION_IDS);
+  const { t } = useLanguage();
 
   return (
     <div className="relative w-full border-b border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
@@ -53,7 +92,7 @@ export function Navigation1() {
 
           <nav
             className="hidden items-center gap-1 lg:flex"
-            aria-label="Primary"
+            aria-label={t.navbar.primaryAria}
           >
             {NAV_LINKS.map((link) => {
               const isActive = active === link.id;
@@ -70,23 +109,27 @@ export function Navigation1() {
                     linkUnderline,
                   )}
                 >
-                  {link.label}
+                  {t.navbar.links[link.id]}
                 </a>
               );
             })}
           </nav>
         </div>
 
-        <div className="hidden items-center lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
+          <LanguageSelector />
+          <ThemeToggle />
           <Button
             asChild
             className="h-9 rounded-lg border border-champagne/45 bg-transparent px-4 text-xs font-medium uppercase tracking-[0.18em] text-champagne hover:bg-champagne hover:text-ink-950 dark:bg-transparent dark:text-champagne dark:hover:bg-champagne dark:hover:text-ink-950"
           >
-            <a href="#contact">Plan Your Event</a>
+            <a href="#contact">{t.navbar.planEvent}</a>
           </Button>
         </div>
 
-        <div className="lg:hidden">
+        <div className="flex items-center lg:hidden">
+          <LanguageSelector className="mr-1" />
+          <ThemeToggle className="mr-0.5" />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button
@@ -94,7 +137,7 @@ export function Navigation1() {
                 className="h-10 w-10 px-0 text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-900"
               >
                 <Menu className="h-6 w-6" />
-                <span className="sr-only">Toggle navigation menu</span>
+                <span className="sr-only">{t.navbar.menuToggle}</span>
               </Button>
             </SheetTrigger>
             <SheetContent
@@ -104,11 +147,11 @@ export function Navigation1() {
               <div className="mb-2 flex items-center gap-3">
                 <BrandLogo imgClass="h-14 w-14" />
               </div>
-              <SheetTitle className="sr-only">Navigation menu</SheetTitle>
+              <SheetTitle className="sr-only">{t.navbar.sheetTitle}</SheetTitle>
 
               <nav
                 className="flex flex-col gap-1"
-                aria-label="Mobile navigation"
+                aria-label={t.navbar.mobileAria}
               >
                 {NAV_LINKS.map((link) => {
                   const isActive = active === link.id;
@@ -127,7 +170,7 @@ export function Navigation1() {
                         "data-[active=true]:text-champagne dark:data-[active=true]:text-champagne",
                       )}
                     >
-                      {link.label}
+                      {t.navbar.links[link.id]}
                     </a>
                   );
                 })}
@@ -139,7 +182,7 @@ export function Navigation1() {
                   className="w-full justify-center rounded-lg border border-champagne/45 bg-transparent text-xs font-medium uppercase tracking-[0.18em] text-champagne hover:bg-champagne hover:text-ink-950 dark:bg-transparent dark:text-champagne dark:hover:bg-champagne dark:hover:text-ink-950"
                   onClick={() => setOpen(false)}
                 >
-                  <a href="#contact">Plan Your Event</a>
+                  <a href="#contact">{t.navbar.planEvent}</a>
                 </Button>
               </div>
             </SheetContent>

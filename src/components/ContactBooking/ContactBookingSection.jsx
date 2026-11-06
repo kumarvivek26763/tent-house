@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ContactInformation from './ContactInformation'
 import BookingForm from './BookingForm'
+import { useLanguage } from '../../i18n/useLanguage'
 import './ContactBookingSection.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -16,6 +17,7 @@ gsap.registerPlugin(ScrollTrigger)
  * Motion never touch the same nodes.
  */
 export default function ContactBookingSection() {
+  const { t } = useLanguage()
   const rootRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -56,27 +58,16 @@ export default function ContactBookingSection() {
       <div className="cb__inner">
         <header className="cb__header">
           <span aria-hidden="true" className="cb__rule" />
-          <p className="cb__eyebrow">Let&rsquo;s create something beautiful</p>
+          <p className="cb__eyebrow">{t.contact.eyebrow}</p>
           <h2 id="cb-heading" className="cb__heading">
-            <span className="cb__heading-line">
-              <span className="cb__heading-line-inner">Your celebration</span>
-            </span>
-            <span className="cb__heading-line">
-              <span className="cb__heading-line-inner">starts with a</span>
-            </span>
-            <span className="cb__heading-line">
-              <span className="cb__heading-line-inner">conversation.</span>
-            </span>
+            {t.contact.headingLines.map((line, index) => (
+              <span key={index} className="cb__heading-line">
+                <span className="cb__heading-line-inner">{line}</span>
+              </span>
+            ))}
           </h2>
-          <p className="cb__copy">
-            Planning a wedding, reception, or special celebration? Tell us
-            about your vision. Our team at Vivek Tent House would love to help
-            bring your ideas to life.
-          </p>
-          <p className="cb__supporting">
-            Share your event details and let us help you plan something
-            unforgettable.
-          </p>
+          <p className="cb__copy">{t.contact.copy}</p>
+          <p className="cb__supporting">{t.contact.supporting}</p>
         </header>
 
         <div className="cb__grid">

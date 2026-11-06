@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLanguage } from '../../i18n/useLanguage'
 import './WhyChooseUsSection.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -13,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger)
  * mask (scrubbed, disabled for reduced motion).
  */
 export default function WhyChooseUsImage({ image }) {
+  const { t } = useLanguage()
   const rootRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -68,13 +70,13 @@ export default function WhyChooseUsImage({ image }) {
         <img
           className="wcu__figure-img"
           src={image.src}
-          alt={image.alt}
+          alt={t.wcu.imageAlt}
           loading="lazy"
           decoding="async"
         />
       </div>
       <figcaption className="wcu__figure-caption" role="note">
-        {image.caption}
+        {t.wcu.imageCaption}
       </figcaption>
     </figure>
   )

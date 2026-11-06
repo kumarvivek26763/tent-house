@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { createSmoothScroll } from './lib/smoothScroll.js'
+import { ThemeProvider } from './theme/ThemeProvider.jsx'
+import { LanguageProvider } from './i18n/LanguageProvider.jsx'
 import { Navigation1 } from '@/components/ui/navigation-1.jsx'
 import ViewfinderHero from './components/Hero/ViewfinderHero.jsx'
 import AboutSection from './components/About/AboutSection.jsx'
@@ -21,28 +23,30 @@ export default function App() {
   }, [])
 
   return (
-    <>
-      {/* Header + hero share the #home anchor so the navbar's Home link —
-          and the brand logo — land at the very top of the document (y = 0). */}
-      <div id="home">
-        <header className="relative z-30">
-          <Navigation1 />
-        </header>
+    <ThemeProvider>
+      <LanguageProvider>
+        {/* Header + hero share the #home anchor so the navbar's Home link —
+            and the brand logo — land at the very top of the document (y = 0). */}
+        <div id="home">
+          <header className="relative z-30">
+            <Navigation1 />
+          </header>
 
-        <ViewfinderHero />
-      </div>
+          <ViewfinderHero />
+        </div>
 
-      <AboutSection />
+        <AboutSection />
 
-      <ServicesSection />
+        <ServicesSection />
 
-      <PortfolioSection />
+        <PortfolioSection />
 
-      <WhyChooseUsSection />
+        <WhyChooseUsSection />
 
-      <ContactBookingSection />
+        <ContactBookingSection />
 
-      <Footer />
-    </>
+        <Footer />
+      </LanguageProvider>
+    </ThemeProvider>
   )
 }

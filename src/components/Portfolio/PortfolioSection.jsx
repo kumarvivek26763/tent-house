@@ -6,6 +6,7 @@ import PortfolioHeader from './PortfolioHeader'
 import PortfolioFilters from './PortfolioFilters'
 import PortfolioGallery from './PortfolioGallery'
 import PortfolioLightbox from './PortfolioLightbox'
+import { useLanguage } from '../../i18n/useLanguage'
 
 /**
  * PORTFOLIO — SECTION ORCHESTRATOR
@@ -14,6 +15,7 @@ import PortfolioLightbox from './PortfolioLightbox'
  * move within what the visitor can actually see on screen.
  */
 export default function PortfolioSection() {
+  const { t } = useLanguage()
   const { category, setCategory, filtered } =
     usePortfolioFilters(PORTFOLIO_ITEMS)
   const [activeIndex, setActiveIndex] = useState(null)
@@ -67,9 +69,7 @@ export default function PortfolioSection() {
             onOpen={openAt}
           />
           <p className="portfolio__notice" role="note">
-            Imagery shown here is licensed sample media while the Vivek Tent
-            House project archive is curated — every design we deliver is
-            built to your brief, not to a template.
+            {t.portfolio.notice}
           </p>
         </div>
       </section>

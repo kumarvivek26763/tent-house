@@ -3,11 +3,11 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight } from 'lucide-react'
 import AboutHighlights from './AboutHighlights.jsx'
+import { useLanguage } from '@/i18n/useLanguage'
 import './AboutSection.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const HEADING = 'We turn your celebrations into timeless memories.'
 const IMAGE =
   '/Images/about-venue.webp' /* Replaceable: a real Vivek Tent House venue photo. */
 
@@ -21,6 +21,8 @@ const IMAGE =
  */
 export default function AboutSection() {
   const rootRef = useRef(null)
+  const { t, lang } = useLanguage()
+  const about = t.about
 
   useLayoutEffect(() => {
     const root = rootRef.current
@@ -112,7 +114,9 @@ export default function AboutSection() {
     }, root)
 
     return () => ctx.revert()
-  }, [])
+    /* Re-run on language change: the masked heading is split into word
+       spans, so new Hindi words need their own hidden start state. */
+  }, [lang])
 
   return (
     <section id="about" ref={rootRef} className="about">
@@ -122,7 +126,7 @@ export default function AboutSection() {
             <img
               className="about__img"
               src={IMAGE}
-              alt="Wedding tent fully decorated by Vivek Tent House, with a floral canopy, stage drapes and celebration lighting"
+              alt={about.imageAlt}
               loading="lazy"
               decoding="async"
             />
@@ -130,10 +134,10 @@ export default function AboutSection() {
           </figure>
 
           <div>
-            <p className="about__eyebrow">About Vivek Tent House</p>
+            <p className="about__eyebrow">{about.eyebrow}</p>
 
-            <h2 className="about__heading" aria-label={HEADING}>
-              {HEADING.split(' ').map((word, i) => (
+            <h2 className="about__heading" aria-label={about.heading}>
+              {about.heading.split(' ').map((word, i) => (
                 <Fragment key={i}>
                   <span className="about__word-mask" aria-hidden="true">
                     <span className="about__word">{word}</span>
@@ -143,23 +147,12 @@ export default function AboutSection() {
               ))}
             </h2>
 
-            <p className="about__copy">
-              At Vivek Tent House, we believe every celebration deserves to be
-              extraordinary. We bring your special occasions to life with
-              beautifully designed tent setups, elegant decorations and
-              thoughtfully arranged event spaces. From intimate family
-              gatherings to grand wedding celebrations, our focus is on creating
-              welcoming, beautiful and memorable experiences. With creativity,
-              dedication and attention to every detail, we help turn your vision
-              into a celebration worth remembering.
-            </p>
+            <p className="about__copy">{about.copy}</p>
 
-            <p className="about__tagline">
-              Your celebration. Our creativity. Memories that last forever.
-            </p>
+            <p className="about__tagline">{about.tagline}</p>
 
             <a className="about__cta" href="#story">
-              Discover our story
+              {about.cta}
               <ArrowRight className="about__cta-icon" aria-hidden="true" />
             </a>
           </div>

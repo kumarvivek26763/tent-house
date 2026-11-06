@@ -9,6 +9,7 @@ import {
 } from '../../utils/bookingValidation'
 import { buildWhatsAppUrl } from '../../services/bookingService'
 import { CONTACT_DATA, EVENT_TYPES, GUEST_COUNTS } from '../../data/contactData'
+import { useLanguage } from '../../i18n/useLanguage'
 
 const INITIAL_VALUES = {
   fullName: '',
@@ -34,16 +35,22 @@ const FOCUS_ORDER = [
 /**
  * BOOKING ENQUIRY FORM
  * State stays in plain objects; validation is delegated entirely to
- * utils/bookingValidation.js; WhatsApp deep links are built by the service
- * module. Submission is honest: "SEND ENQUIRY" validates and, because no
- * backend exists yet, unlocks the two Continue-with-WhatsApp actions — it
- * never claims an enquiry was sent, stored or confirmed.
+ * utils/bookingValidation.js (which returns error codes); WhatsApp deep links
+ * are built by the service module. Submission is honest: "SEND ENQUIRY"
+ * validates and, because no backend exists yet, unlocks the two
+ * Continue-with-WhatsApp actions — it never claims an enquiry was sent,
+ * stored or confirmed. Option values posted to the API stay English.
  */
 export default function BookingForm() {
+  const { t } = useLanguage()
+  const copy = t.contact.form
   const [values, setValues] = useState(INITIAL_VALUES)
   const [errors, setErrors] = useState({})
   const [enquiryReady, setEnquiryReady] = useState(false)
   const todayISO = getTodayISO()
+
+  const fieldError = (name) =>
+    errors[name] ? t.contact.validation[errors[name]] : ''
 
   const setField = (name, value) => {
     setValues((current) => ({ ...current, [name]: value }))
@@ -59,9 +66,9 @@ export default function BookingForm() {
   }
 
   const handleBlur = (name) => (event) => {
-    const message = validateField(name, event.target.value)
-    setErrors((current) => ({ ...current, [name]: message }))
-    if (message) setEnquiryReady(false)
+    const code = validateField(name, event.target.value)
+    setErrors((current) => ({ ...current, [name]: code }))
+    if (code) setEnquiryReady(false)
   }
 
   const focusFirstInvalid = (errs) => {
@@ -106,18 +113,20 @@ export default function BookingForm() {
       className="cb__form"
       onSubmit={handleSubmit}
       noValidate
-      aria-label="Event booking enquiry form"
+      aria-label={copy.aria}
     >
       <header className="cb__form-header">
-        <h3 className="cb__form-title">Book Your Event</h3>
-        <p className="cb__form-support">
-          Tell us a little about your celebration. We&rsquo;ll get in touch to
-          discuss your requirements.
-        </p>
+        <h3 className="cb__form-title">{copy.title}</h3>
+        <p className="cb__form-support">{copy.support}</p>
       </header>
 
       <div className="cb__form-grid">
-        <BookingFormField id="CB-fullName" label="Full name" required error={errors.fullName}>
+        <BookingFormField
+          id="CB-fullName"
+          label={copy.labels.fullName}
+          required
+          error={fieldError('fullName')}
+        >
           <input
             id="CB-fullName"
             className="cb__input"
@@ -132,7 +141,12 @@ export default function BookingForm() {
           />
         </BookingFormField>
 
-        <BookingFormField id="CB-phone" label="Phone number" required error={errors.phone}>
+        <BookingFormField
+          id="CB-phone"
+          label={copy.labels.phone}
+          required
+          error={fieldError('phone')}
+        >
           <input
             id="CB-phone"
             className="cb__input"
@@ -140,7 +154,7 @@ export default function BookingForm() {
             inputMode="tel"
             name="phone"
             autoComplete="tel"
-            placeholder="e.g. +91 76779 02122"
+            placeholder={copy.placeholders.phone}
             value={values.phone}
             onChange={(e) => setField('phone', e.target.value)}
             onBlur={handleBlur('phone')}
@@ -149,7 +163,12 @@ export default function BookingForm() {
           />
         </BookingFormField>
 
-        <BookingFormField id="CB-email" label="Email address" error={errors.email}>
+        <BookingFormField
+          id="CB-email"
+          label={copy.labels.email}
+          optionalLabel={copy.optional}
+          error={fieldError('email')}
+        >
           <input
             id="CB-email"
             className="cb__input"
@@ -164,7 +183,12 @@ export default function BookingForm() {
           />
         </BookingFormField>
 
-        <BookingFormField id="CB-eventType" label="Event type" required error={errors.eventType}>
+        <BookingFormField
+          id="CB-eventType"
+          label={copy.labels.eventType}
+          required
+          error={fieldError('eventType')}
+        >
           <select
             id="CB-eventType"
             className="cb__input cb__select"
@@ -176,17 +200,22 @@ export default function BookingForm() {
             aria-describedby={describedBy('eventType')}
           >
             <option value="" disabled>
-              Select event type
+              {copy.selectEventType}
             </option>
             {EVENT_TYPES.map((type) => (
               <option key={type} value={type}>
-                {type}
+                {copy.eventTypes[type]}
               </option>
             ))}
           </select>
         </BookingFormField>
 
-        <BookingFormField id="CB-eventDate" label="Event date" required error={errors.eventDate}>
+        <BookingFormField
+          id="CB-eventDate"
+          label={copy.labels.eventDate}
+          required
+          error={fieldError('eventDate')}
+        >
           <input
             id="CB-eventDate"
             className="cb__input cb__date"
@@ -201,7 +230,11 @@ export default function BookingForm() {
           />
         </BookingFormField>
 
-        <BookingFormField id="CB-guestCount" label="Expected guest count">
+        <BookingFormField
+          id="CB-guestCount"
+          label={copy.labels.guestCount}
+          optionalLabel={copy.optional}
+        >
           <select
             id="CB-guestCount"
             className="cb__input cb__select"
@@ -209,16 +242,21 @@ export default function BookingForm() {
             value={values.guestCount}
             onChange={(e) => setField('guestCount', e.target.value)}
           >
-            <option value="">Select range</option>
+            <option value="">{copy.selectRange}</option>
             {GUEST_COUNTS.map((range) => (
               <option key={range} value={range}>
-                {range}
+                {copy.guestCounts[range]}
               </option>
             ))}
           </select>
         </BookingFormField>
 
-        <BookingFormField id="CB-eventLocation" label="Event location" required error={errors.eventLocation}>
+        <BookingFormField
+          id="CB-eventLocation"
+          label={copy.labels.eventLocation}
+          required
+          error={fieldError('eventLocation')}
+        >
           <input
             id="CB-eventLocation"
             className="cb__input"
@@ -232,13 +270,17 @@ export default function BookingForm() {
           />
         </BookingFormField>
 
-        <BookingFormField id="CB-message" label="Additional message">
+        <BookingFormField
+          id="CB-message"
+          label={copy.labels.message}
+          optionalLabel={copy.optional}
+        >
           <textarea
             id="CB-message"
             className="cb__input cb__textarea"
             name="message"
             rows={4}
-            placeholder="Tell us more about your event, decoration ideas, or requirements..."
+            placeholder={copy.placeholders.message}
             value={values.message}
             onChange={(e) => setField('message', e.target.value)}
           />
@@ -247,42 +289,40 @@ export default function BookingForm() {
 
       <div className="cb__actions">
         <button type="submit" className="cb__submit">
-          Send Enquiry
+          {copy.submit}
           <Send className="cb__submit-icon" strokeWidth={1.5} aria-hidden="true" />
         </button>
 
         <p className="cb__form-status" aria-live="polite">
-          {enquiryReady
-            ? 'Your enquiry details are ready below — pick a WhatsApp number, review the pre-filled message on WhatsApp, and send it from there.'
-            : ''}
+          {enquiryReady ? copy.status : ''}
         </p>
 
         <div className="cb__whatsapp-continue">
-          {CONTACT_DATA.whatsappNumbers.map((number) => (
-            <motion.button
-              key={number.id}
-              type="button"
-              className="cb__continue"
-              onClick={() => openWhatsApp(number.number)}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-              aria-label={`Continue with ${number.label} — opens WhatsApp in a new tab with your enquiry pre-filled`}
-            >
-              <MessageCircle
-                className="cb__continue-icon"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-              Continue with {number.label}
-            </motion.button>
-          ))}
+          {CONTACT_DATA.whatsappNumbers.map((number) => {
+            const label = t.contact.whatsappLabels[number.id]
+            return (
+              <motion.button
+                key={number.id}
+                type="button"
+                className="cb__continue"
+                onClick={() => openWhatsApp(number.number)}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                aria-label={copy.continueAria(label)}
+              >
+                <MessageCircle
+                  className="cb__continue-icon"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                {copy.continueWith(label)}
+              </motion.button>
+            )
+          })}
         </div>
 
-        <p className="cb__actions-note">
-          WhatsApp opens with your enquiry pre-filled. You review it and press
-          send there — nothing is sent automatically.
-        </p>
+        <p className="cb__actions-note">{copy.note}</p>
       </div>
     </form>
   )

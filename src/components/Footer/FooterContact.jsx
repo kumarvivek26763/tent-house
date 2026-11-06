@@ -4,6 +4,7 @@ import {
   fullAddress,
   directionsUrl,
 } from '../../data/contactData'
+import { useLanguage } from '../../i18n/useLanguage'
 
 /**
  * FOOTER — CONTACT COLUMN
@@ -13,9 +14,11 @@ import {
  * the supplied address (honest search link, not a verified pin).
  */
 export default function FooterContact() {
+  const { t } = useLanguage()
+
   return (
     <div className="ft__band ft__contact">
-      <h3 className="ft__heading">Reach Us</h3>
+      <h3 className="ft__heading">{t.footer.reachUs}</h3>
 
       <ul className="ft__link-list" role="list">
         {CONTACT_DATA.phoneNumbers.map((phone) => (
@@ -23,7 +26,10 @@ export default function FooterContact() {
             <a
               className="ft__link ft__icon-link"
               href={phone.href}
-              aria-label={`Call ${phone.number} — ${phone.label}`}
+              aria-label={t.contact.callAria(
+                phone.number,
+                t.contact.phoneLabels[phone.id],
+              )}
             >
               <Phone className="ft__icon" strokeWidth={1.25} aria-hidden="true" />
               {phone.number}
@@ -31,30 +37,33 @@ export default function FooterContact() {
           </li>
         ))}
 
-        {CONTACT_DATA.whatsappNumbers.map((number) => (
-          <li key={number.id}>
-            <a
-              className="ft__link ft__icon-link"
-              href={`https://wa.me/${number.number}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${number.label} (opens WhatsApp in a new tab)`}
-            >
-              <MessageCircle
-                className="ft__icon ft__icon-wa"
-                strokeWidth={1.25}
-                aria-hidden="true"
-              />
-              {number.label}
-            </a>
-          </li>
-        ))}
+        {CONTACT_DATA.whatsappNumbers.map((number) => {
+          const label = t.contact.whatsappLabels[number.id]
+          return (
+            <li key={number.id}>
+              <a
+                className="ft__link ft__icon-link"
+                href={`https://wa.me/${number.number}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${label} ${t.contact.whatsappNewTab}`}
+              >
+                <MessageCircle
+                  className="ft__icon ft__icon-wa"
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                />
+                {label}
+              </a>
+            </li>
+          )
+        })}
 
         <li>
           <a
             className="ft__link ft__icon-link"
             href={`mailto:${CONTACT_DATA.email}`}
-            aria-label={`Email ${CONTACT_DATA.email}`}
+            aria-label={t.contact.emailAria(CONTACT_DATA.email)}
           >
             <Mail className="ft__icon" strokeWidth={1.25} aria-hidden="true" />
             {CONTACT_DATA.email}
@@ -67,7 +76,7 @@ export default function FooterContact() {
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open Google Maps search for the business address (new tab)"
+            aria-label={t.contact.mapsAria}
           >
             <MapPin className="ft__icon" strokeWidth={1.25} aria-hidden="true" />
             <span className="ft__address">{fullAddress}</span>

@@ -1,5 +1,5 @@
 import { ArrowDown } from 'lucide-react'
-import { HERO_CONTENT } from '@/data/heroData'
+import { useLanguage } from '@/i18n/useLanguage'
 import ViewfinderImage from './ViewfinderImage.jsx'
 import './ViewfinderHero.css'
 
@@ -11,9 +11,10 @@ import './ViewfinderHero.css'
  * one source of truth.
  */
 export default function ViewfinderHero() {
-  const c = HERO_CONTENT
+  const { t } = useLanguage()
+  const c = t.hero
   return (
-    <section className="vf" aria-label="Vivek Tent House — weddings and event decoration">
+    <section className="vf" aria-label={c.sectionAria}>
       <div className="vf__inner">
         <p className="vf__eyebrow">{c.eyebrow}</p>
 
@@ -38,7 +39,7 @@ export default function ViewfinderHero() {
           </a>
         </div>
 
-        <ul className="vf__labels" aria-label="Services">
+        <ul className="vf__labels" aria-label={c.labelsAria}>
           {c.labels.map((label) => (
             <li key={label} className="vf__label">
               {label}
@@ -47,7 +48,7 @@ export default function ViewfinderHero() {
         </ul>
 
         <a className="vf__scroll" href="#about">
-          <span>Scroll</span>
+          <span>{c.scroll}</span>
           <ArrowDown size={14} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </div>

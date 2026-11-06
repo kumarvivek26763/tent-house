@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useLanguage } from '../../i18n/useLanguage'
 
 /**
  * PORTFOLIO — VIDEO PLAYER
@@ -11,6 +12,7 @@ import { useEffect, useRef } from 'react'
  * in dev from issuing requests).
  */
 export default function PortfolioVideoPlayer({ item }) {
+  const { t } = useLanguage()
   const videoRef = useRef(null)
 
   useEffect(() => {
@@ -31,10 +33,10 @@ export default function PortfolioVideoPlayer({ item }) {
       playsInline
       preload="none"
       poster={item.thumbnail}
-      aria-label={item.title}
+      aria-label={t.portfolio.items[item.id].title}
       src={item.mediaUrl}
     >
-      Your browser does not support embedded video.
+      {t.portfolio.videoFallback}
     </video>
   )
 }

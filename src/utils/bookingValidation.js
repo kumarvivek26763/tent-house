@@ -1,9 +1,10 @@
 /**
  * BOOKING VALIDATION
  * ==================
- * Pure functions — no React, no DOM. Returns localized field messages that
- * the form renders next to each control, so validation logic can later move
- * server-side (Spring Boot) without touching UI code.
+ * Pure functions — no React, no DOM. Returns stable error CODES (not display
+ * copy); BookingForm maps each code through the active language's
+ * `contact.validation` map. This keeps validation reusable by a future
+ * Spring Boot endpoint and lets the UI translate errors live.
  */
 
 const PHONE_10 = /^[6-9]\d{9}$/
@@ -47,36 +48,34 @@ export const REQUIRED_FIELDS = [
 
 /**
  * Validates one field on its own (used for blur-time feedback). Returns an
- * empty string when the value is acceptable.
+ * error code, or an empty string when the value is acceptable.
  */
 export function validateField(name, value) {
   switch (name) {
     case 'fullName': {
       const trimmed = String(value).trim()
-      if (!trimmed) return 'Please enter your full name.'
-      if (trimmed.length < 2) return 'Name looks too short.'
+      if (!trimmed) return 'fullNameRequired'
+      if (trimmed.length < 2) return 'fullNameShort'
       return ''
     }
     case 'phone': {
-      if (!String(value).trim()) return 'Please enter your phone number.'
-      if (!normalizeIndianPhone(value)) {
-        return 'Enter a valid Indian mobile number, e.g. 7677902122 or +91 76779 02122.'
-      }
+      if (!String(value).trim()) return 'phoneRequired'
+      if (!normalizeIndianPhone(value)) return 'phoneInvalid'
       return ''
     }
     case 'email':
       return String(value).trim() && !isValidEmail(value)
-        ? 'Enter a valid email address.'
+        ? 'emailInvalid'
         : ''
     case 'eventType':
-      return value ? '' : 'Please choose your event type.'
+      return value ? '' : 'eventTypeRequired'
     case 'eventDate': {
-      if (!value) return 'Please choose your event date.'
-      if (isInThePast(value)) return 'Pick a date that is not in the past.'
+      if (!value) return 'eventDateRequired'
+      if (isInThePast(value)) return 'eventDatePast'
       return ''
     }
     case 'eventLocation':
-      return String(value).trim() ? '' : 'Please tell us where the event is.'
+      return String(value).trim() ? '' : 'eventLocationRequired'
     default:
       return ''
   }
@@ -84,14 +83,14 @@ export function validateField(name, value) {
 
 /**
  * Validates everything at once. Optional fields (email when provided,
- * guest count, message) stay permissive; the returned object carries a
- * message ONLY for fields that failed, so the form keeps data untouched.
+ * guest count, message) stay permissive; the returned object carries a code
+ * ONLY for fields that failed, so the form keeps data untouched.
  */
 export function validateEnquiry(values) {
   const errors = {}
   for (const name of Object.keys(values)) {
-    const message = validateField(name, values[name])
-    if (message) errors[name] = message
+    const code = validateField(name, values[name])
+    if (code) errors[name] = code
   }
   return errors
 }

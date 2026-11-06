@@ -1,0 +1,154 @@
+/*
+ * HINDI TYPOGRAPHY — activated only by <html lang="hi">
+ * ====================================================
+ * Devanagari needs more vertical room than the Latin display faces (matras
+ * sit above the baseline and clip inside overflow-masked reveals), and the
+ * wide Latin letter-spacing that suits uppercase English looks broken around
+ * Devanagari conjuncts. These overrides touch nothing in English.
+ */
+html[lang='hi'] {
+  --font-display: 'Noto Serif Devanagari', 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Noto Sans Devanagari', 'Jost', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Display headings: extra leading, no faux tracking */
+html[lang='hi'] .vf__heading,
+html[lang='hi'] .about__heading,
+html[lang='hi'] .services__heading,
+html[lang='hi'] .portfolio__heading,
+html[lang='hi'] .wcu__heading,
+html[lang='hi'] .cb__heading,
+html[lang='hi'] .cb__form-title,
+html[lang='hi'] .ft__cta-line {
+  letter-spacing: 0;
+}
+
+html[lang='hi'] .vf__heading {
+  max-width: 19ch;
+  font-size: clamp(2.15rem, 1rem + 3vw, 3.5rem);
+  line-height: 1.32;
+}
+
+/* Devanagari has no true italic in these faces; avoid faux obliques */
+html[lang='hi'] .vf__heading em,
+html[lang='hi'] .about__tagline,
+html[lang='hi'] .portfolio__notice,
+html[lang='hi'] .wcu__figure-caption,
+html[lang='hi'] .cb__supporting,
+html[lang='hi'] .cb__figure-caption,
+html[lang='hi'] .cb__info-note,
+html[lang='hi'] .ft__tagline,
+html[lang='hi'] .ft__bottom-note {
+  font-style: normal;
+}
+
+html[lang='hi'] .about__heading {
+  line-height: 1.36;
+}
+
+html[lang='hi'] .services__heading,
+html[lang='hi'] .portfolio__heading {
+  line-height: 1.34;
+}
+
+html[lang='hi'] .wcu__heading,
+html[lang='hi'] .cb__heading {
+  line-height: 1.38;
+}
+
+html[lang='hi'] .ft__cta-line {
+  line-height: 1.45;
+}
+
+/* Masked line reveals: grow the glyph box so ascenders/matras never clip */
+html[lang='hi'] .wcu__heading-line-inner,
+html[lang='hi'] .cb__heading-line-inner {
+  padding: 0.08em 0 0.1em;
+  margin: -0.08em 0 -0.1em;
+}
+
+html[lang='hi'] .about__word-mask {
+  padding: 0.22em 0.14em 0.26em 0;
+  margin: -0.22em -0.14em -0.26em 0;
+}
+
+/* Card and smaller headings */
+html[lang='hi'] .services__card-title,
+html[lang='hi'] .portfolio__card-title,
+html[lang='hi'] .portfolio__lightbox-title,
+html[lang='hi'] .services__detail-title,
+html[lang='hi'] .cb__form-title {
+  line-height: 1.35;
+}
+
+html[lang='hi'] .wcu__feature-title {
+  line-height: 1.4;
+}
+
+html[lang='hi'] .about__tagline {
+  line-height: 1.6;
+}
+
+/* Running copy: a touch more leading for matras */
+html[lang='hi'] .about__copy,
+html[lang='hi'] .services__copy,
+html[lang='hi'] .portfolio__lead,
+html[lang='hi'] .portfolio__notice,
+html[lang='hi'] .wcu__copy,
+html[lang='hi'] .cb__copy,
+html[lang='hi'] .cb__supporting,
+html[lang='hi'] .cb__info-note,
+html[lang='hi'] .cb__address,
+html[lang='hi'] .about__highlight-text,
+html[lang='hi'] .services__detail-copy,
+html[lang='hi'] .services__detail-feature,
+html[lang='hi'] .portfolio__lightbox-desc,
+html[lang='hi'] .wcu__feature-copy,
+html[lang='hi'] .cb__actions-note,
+html[lang='hi'] .cb__form-support,
+html[lang='hi'] .ft__description,
+html[lang='hi'] .ft__tagline {
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+/* Wide Latin tracking reads as broken spacing in Devanagari */
+html[lang='hi'] .vf__eyebrow,
+html[lang='hi'] .about__eyebrow,
+html[lang='hi'] .about__highlight-title,
+html[lang='hi'] .services__eyebrow,
+html[lang='hi'] .portfolio__eyebrow,
+html[lang='hi'] .wcu__eyebrow,
+html[lang='hi'] .cb__eyebrow,
+html[lang='hi'] .ft__heading {
+  letter-spacing: 0.1em;
+}
+
+html[lang='hi'] .vf__label,
+html[lang='hi'] .portfolio__filter,
+html[lang='hi'] .portfolio__card-type,
+html[lang='hi'] .portfolio__card-category,
+html[lang='hi'] .portfolio__lightbox-kind {
+  letter-spacing: 0.06em;
+}
+
+html[lang='hi'] .vf__cta,
+html[lang='hi'] .about__cta,
+html[lang='hi'] .services__card-cta,
+html[lang='hi'] .services__detail-cta,
+html[lang='hi'] .cb__submit,
+html[lang='hi'] .cb__continue,
+html[lang='hi'] .cb__directions,
+html[lang='hi'] .cb__whatsapp-option,
+html[lang='hi'] .cb__contact-label,
+html[lang='hi'] .cb__label,
+html[lang='hi'] .cb__whatsapp-title,
+html[lang='hi'] .ft__cta-button {
+  letter-spacing: 0.04em;
+}
+
+/* Hindi nav labels are longer than their English counterparts */
+html[lang='hi'] header nav a {
+  padding-inline: 0.65rem;
+  font-size: 0.8125rem;
+}

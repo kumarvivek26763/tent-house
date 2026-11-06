@@ -5,6 +5,7 @@ import { Phone, Mail, MapPin } from 'lucide-react'
 import ContactItem from './ContactItem'
 import WhatsAppOptions from './WhatsAppOptions'
 import { CONTACT_DATA, CONTACT_IMAGE, directionsUrl } from '../../data/contactData'
+import { useLanguage } from '../../i18n/useLanguage'
 import './ContactBookingSection.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -17,6 +18,7 @@ gsap.registerPlugin(ScrollTrigger)
  * Framer Motion is not involved on this column).
  */
 export default function ContactInformation() {
+  const { t } = useLanguage()
   const rootRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -61,35 +63,40 @@ export default function ContactInformation() {
           <img
             className="cb__figure-img"
             src={CONTACT_IMAGE.src}
-            alt={CONTACT_IMAGE.alt}
+            alt={t.contact.imageAlt}
             loading="lazy"
             decoding="async"
           />
         </div>
-        <figcaption className="cb__figure-caption">{CONTACT_IMAGE.caption}</figcaption>
+        <figcaption className="cb__figure-caption">
+          {t.contact.imageCaption}
+        </figcaption>
       </figure>
 
       <ul className="cb__contact-list" role="list">
-        {phoneNumbers.map((phone) => (
+        {phoneNumbers.map((phone) => {
+          const phoneLabel = t.contact.phoneLabels[phone.id]
+          return (
           <li key={phone.id}>
-            <ContactItem icon={Phone} label={phone.label}>
+            <ContactItem icon={Phone} label={phoneLabel}>
               <a
                 className="cb__contact-link"
                 href={phone.href}
-                aria-label={`Call ${phone.number} — ${phone.label}`}
+                aria-label={t.contact.callAria(phone.number, phoneLabel)}
               >
                 {phone.number}
               </a>
             </ContactItem>
           </li>
-        ))}
+          )
+        })}
 
         <li>
-          <ContactItem icon={Mail} label="Email">
+          <ContactItem icon={Mail} label={t.contact.emailLabel}>
             <a
               className="cb__contact-link"
               href={`mailto:${CONTACT_DATA.email}`}
-              aria-label={`Email ${CONTACT_DATA.email}`}
+              aria-label={t.contact.emailAria(CONTACT_DATA.email)}
             >
               {CONTACT_DATA.email}
             </a>
@@ -97,7 +104,7 @@ export default function ContactInformation() {
         </li>
 
         <li>
-          <ContactItem icon={MapPin} label="Business Address">
+          <ContactItem icon={MapPin} label={t.contact.addressLabel}>
             <address className="cb__address">
               {CONTACT_DATA.address.village},
               <br />
@@ -112,9 +119,9 @@ export default function ContactInformation() {
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open Google Maps search for the address (new tab)"
+              aria-label={t.contact.mapsAria}
             >
-              Get directions
+              {t.contact.getDirections}
             </a>
           </ContactItem>
         </li>
@@ -122,10 +129,7 @@ export default function ContactInformation() {
 
       <WhatsAppOptions />
 
-      <p className="cb__info-note">
-        Share your event details and let us help you plan something
-        unforgettable.
-      </p>
+      <p className="cb__info-note">{t.contact.infoNote}</p>
     </div>
   )
 }

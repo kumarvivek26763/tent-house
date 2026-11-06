@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLanguage } from '../../i18n/useLanguage'
 import './PortfolioSection.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -12,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger)
  * Gsap Context lives on this section's root; scrubbed triggers only.
  */
 export default function PortfolioHeader() {
+  const { t } = useLanguage()
   const rootRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -57,20 +59,15 @@ export default function PortfolioHeader() {
   return (
     <header ref={rootRef} className="portfolio__header">
       <span aria-hidden="true" className="portfolio__rule" />
-      <p className="portfolio__eyebrow">The Portfolio</p>
+      <p className="portfolio__eyebrow">{t.portfolio.eyebrow}</p>
       <h2 className="portfolio__heading">
-        <span className="portfolio__heading-line">
-          Every celebration has a story.
-        </span>
-        <span className="portfolio__heading-line">
-          We make it unforgettable.
-        </span>
+        {t.portfolio.headingLines.map((line, index) => (
+          <span key={index} className="portfolio__heading-line">
+            {line}
+          </span>
+        ))}
       </h2>
-      <p className="portfolio__lead">
-        From intimate haldi mornings to century-banquet receptions, browse a
-        selection of the stages, canopies and light we love to build. Every
-        frame below is a starting point for the one we will craft with you.
-      </p>
+      <p className="portfolio__lead">{t.portfolio.lead}</p>
     </header>
   )
 }

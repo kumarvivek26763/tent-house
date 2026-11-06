@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { PORTFOLIO_CATEGORIES } from '../../hooks/usePortfolioFilters'
+import { useLanguage } from '../../i18n/useLanguage'
 
 /**
  * PORTFOLIO — FILTER BAR
@@ -7,11 +8,13 @@ import { PORTFOLIO_CATEGORIES } from '../../hooks/usePortfolioFilters'
  * (shared layoutId so it glides between buttons instead of popping).
  */
 export default function PortfolioFilters({ active, onSelect }) {
+  const { t } = useLanguage()
+
   return (
     <div
       className="portfolio__filters"
       role="group"
-      aria-label="Filter portfolio by category"
+      aria-label={t.portfolio.filtersAria}
     >
       {PORTFOLIO_CATEGORIES.map((category) => {
         const isActive = category === active
@@ -23,7 +26,7 @@ export default function PortfolioFilters({ active, onSelect }) {
             aria-pressed={isActive}
             onClick={() => onSelect(category)}
           >
-            {category}
+            {t.portfolio.categories[category]}
             {isActive && (
               <motion.span
                 layoutId="portfolio-filter-underline"

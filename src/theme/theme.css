@@ -1,0 +1,350 @@
+/*
+ * theme.css — Light Mode (opt-in, dark remains the default).
+ *
+ * Architecture: one root attribute (`data-theme="light"` on <html>, kept in
+ * step with the pinned `.dark` class by ThemeProvider + the pre-paint script
+ * in index.html) flips two layers:
+ *   1. Brand-token remap — `--color-champagne`, `--color-blush-*`, etc. are
+ *      redefined under the light attribute, so every existing `var()`
+ *      consumer across all section stylesheets and the `.dark` shadcn block
+ *      resolves to light values with zero changes to those files.
+ *   2. Targeted overrides — the handful of hardcoded dark-era literals
+ *      (#fff headings, #a3a3a3 copy, white ghost surfaces, dark input
+ *      controls) are re-styled per selector. Section layouts, spacing,
+ *      typography, images and all photo-relative scrims/chrome are left
+ *      untouched in both themes.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1 · Global gate for the theme switch (added only during a toggle)   */
+/* ------------------------------------------------------------------ */
+
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    outline-color 300ms ease,
+    color 240ms ease,
+    fill 240ms ease,
+    stroke 240ms ease,
+    transition-delay 0s !important;
+}
+
+/* Reduced motion: the switch is instant, nothing sweeps. */
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 2 · Light tokens                                                    */
+/* ------------------------------------------------------------------ */
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Semantic palette (brief specification, verbatim) */
+  --color-background: #f8f5ed;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f1ede3;
+  --color-text-primary: #25231e;
+  --color-text-secondary: #716b60;
+  --color-accent: #a98445;
+  --color-accent-hover: #896b36;
+  --color-border: #e3dccf;
+  --color-input-background: #ffffff;
+  --color-input-border: #d8d0c2;
+  --color-overlay: rgba(20, 17, 12, 0.55);
+  --color-success: #16834a;
+  --color-error: #c43b35;
+
+  /* Brand-token remap — cascades through every existing consumer */
+  --color-champagne: #a98445;
+  --color-gold-300: #e6ce9f;
+  --color-gold-400: #d9bc80;
+  --color-gold-500: #a98445;
+  --color-gold-600: #896b36;
+  --color-blush-200: #25231e;
+  --color-blush-300: #716b60;
+  --color-blush-400: #8a7c6a;
+  --color-ink-700: #e3dccf;
+  --color-ink-800: #f1ede3;
+  --color-ink-900: #ffffff;
+  --color-magenta-400: #c43b35;
+  --color-magenta-500: #c43b35;
+  --color-saffron-400: #b26e2e;
+
+  /* ink-950 stays dark on purpose: it is also the text color on champagne
+     fills (CTA hover), which must remain high-contrast in both themes. */
+
+  /* shadcn tokens (the `.dark` class is pinned on <html>) — remap the
+     few that resolve to non-remapped brand tokens. */
+  --background: var(--color-background);
+  --foreground: var(--color-text-primary);
+  --primary-foreground: #ffffff;
+  --secondary-foreground: #5c5443;
+  --accent-foreground: var(--color-text-primary);
+  --card-foreground: var(--color-text-primary);
+  --popover-foreground: var(--color-text-primary);
+  --muted-foreground: var(--color-text-secondary);
+  --destructive: var(--color-error);
+  --border: var(--color-border);
+  --input: var(--color-input-border);
+  --ring: color-mix(in oklab, var(--color-accent) 55%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3 · Body + section canvases                                         */
+/* ------------------------------------------------------------------ */
+
+[data-theme='light'] body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+[data-theme='light'] .vf,
+[data-theme='light'] .about,
+[data-theme='light'] .services,
+[data-theme='light'] .portfolio,
+[data-theme='light'] .wcu,
+[data-theme='light'] .cb,
+[data-theme='light'] footer.ft {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+/* ------------------------------------------------------------------ */
+/* 4 · Hero (canvas copy + frame shell; nothing that sits ON the photo) */
+/* ------------------------------------------------------------------ */
+
+[data-theme='light'] .vf__heading,
+[data-theme='light'] .vf__copy p,
+[data-theme='light'] .vf__scroll {
+  color: var(--color-text-secondary);
+}
+
+[data-theme='light'] .vf__heading {
+  color: var(--color-text-primary);
+}
+
+[data-theme='light'] .vf__label {
+  color: var(--color-text-secondary);
+}
+
+[data-theme='light'] .vf__label + .vf__label {
+  border-left-color: var(--color-border);
+}
+
+[data-theme='light'] .vf__frame {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+[data-theme='light'] .vf__note {
+  color: color-mix(in oklab, var(--color-text-secondary) 80%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* 5 · About                                                           */
+/* ------------------------------------------------------------------ */
+
+[data-theme='light'] .about__heading,
+[data-theme='light'] .about__highlight-title {
+  color: var(--color-text-primary);
+}
+
+[data-theme='light'] .about__copy,
+[data-theme='light'] .about__highlight-text {
+  color: var(--color-text-secondary);
+}
+
+[data-theme='light'] .about__highlight {
+  border-top-color: var(--color-border);
+}
+
+/* ------------------------------------------------------------------ */
+/* 6 · Services                                                        */
+/* ------------------------------------------------------------------ */
+
+[data-theme='light'] .services__heading,
+[data-theme='light'] .services__card-title,
+[data-theme='light'] .services__detail-title {
+  color: var(--color-text-primary);
+}
+
+[data-theme='light'] .services__copy,
+[data-theme='light'] .services__detail-copy {
+  color: var(--color-text-secondary);
+}
+
+/* Detail card: elevated white panel (bg follows the ink-900 remap). */
+[data-theme='light'] .services__detail-close {
+  border-color: var(--color-border);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+}
+
+/* ------------------------------------------------------------------ */
+/* 7 · Portfolio                                                       */
+/* ------------------------------------------------------------------ */
+
+[data-theme='light'] .portfolio__heading {
+  color: var(--color-text-primary);
+}
+
+[data-theme='light'] .portfolio__lead {
+  color: var(--color-text-secondary);
+}
+
+[data-theme='light'] .portfolio__filters {
+  border-block-color: color-mix(
+    in oklab,
+    var(--color-accent) 25%,
+    transparent
+  );
+}
+
+/* Card pre-load tint and the on-canvas sample notice */
+[data-theme='light'] .portfolio__card {
+  background: color-mix(in oklab, var(--color-surface-elevated) 45%, transparent);
+}
+
+[data-theme='light'] .portfolio__notice {
+  color: color-mix(in oklab, var(--color-text-secondary) 80%, transparent);
+}
+
+/* The lightbox is a darkroom review surface over the media — unchanged. */
+
+/* ------------------------------------------------------------------ */
+/* 8 · Why Choose Us                                                   */
+/* ------------------------------------------------------------------ */
+
+[data-theme='light'] .wcu__heading,
+[data-theme='light'] .wcu__feature-title {
+  color: var(--color-text-primary);
+}
+
+[data-theme='light'] .wcu__copy,
+[data-theme='light'] .wcu__feature-copy {
+  color: var(--color-text-secondary);
+}
+
+[data-theme='light'] .wcu__figure-caption {
+  color: color-mix(in oklab, var(--color-text-secondary) 75%, transparent);
+}
+
+[data-theme='light'] .wcu__feature + .wcu__feature {
+  border-top-color: var(--color-border);
+}
+
+[data-theme='light'] .wcu__feature-icon {
+  background: var(--color-surface-elevated);
+}
+
+/* ------------------------------------------------------------------ */
+/* 9 · Contact & Booking                                               */
+/* ------------------------------------------------------------------ */
+
+[data-theme='light'] .cb__supporting,
+[data-theme='light'] .cb__info-note {
+  color: color-mix(in oklab, var(--color-text-secondary) 80%, transparent);
+}
+
+[data-theme='light'] .cb__figure-caption {
+  color: color-mix(in oklab, var(--color-text-secondary) 70%, transparent);
+}
+
+[data-theme='light'] .cb__contact-label,
+[data-theme='light'] .cb__label {
+  color: color-mix(in oklab, var(--color-text-secondary) 85%, transparent);
+}
+
+[data-theme='light'] .cb__label-optional {
+  color: color-mix(in oklab, var(--color-text-secondary) 65%, transparent);
+}
+
+[data-theme='light'] .cb__heading,
+[data-theme='light'] .cb__form-title {
+  color: var(--color-text-primary);
+}
+
+[data-theme='light'] .cb__copy,
+[data-theme='light'] .cb__form-support {
+  color: var(--color-text-secondary);
+}
+
+[data-theme='light'] .cb__whatsapp-title {
+  color: color-mix(in oklab, var(--color-text-secondary) 85%, transparent);
+}
+
+/* White-ghost washes become ivory-tinted surfaces */
+[data-theme='light'] .cb__contact-icon,
+[data-theme='light'] .cb__whatsapp-option,
+[data-theme='light'] .cb__continue {
+  background: var(--color-surface);
+}
+
+[data-theme='light'] .cb__form-panel {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+/* Inputs: light controls per the brief */
+[data-theme='light'] .cb__input {
+  color-scheme: light;
+  color: var(--color-text-primary);
+  background: var(--color-input-background);
+  border-color: var(--color-input-border);
+}
+
+[data-theme='light'] .cb__input::placeholder {
+  color: color-mix(in oklab, var(--color-text-secondary) 60%, transparent);
+}
+
+/* Select caret re-tinted for light (dark inline SVG data URI overridden) */
+[data-theme='light'] .cb__select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23A98445' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+[data-theme='light'] .cb__field.has-error .cb__input {
+  border-color: var(--color-error);
+}
+
+[data-theme='light'] .cb__error {
+  color: var(--color-error);
+}
+
+[data-theme='light'] .cb__actions-note {
+  color: color-mix(in oklab, var(--color-text-secondary) 75%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* 10 · Footer                                                         */
+/* ------------------------------------------------------------------ */
+
+[data-theme='light'] footer.ft {
+  --_ft-border: var(--color-border);
+}
+
+[data-theme='light'] .ft__cta-line,
+[data-theme='light'] .ft__wordmark {
+  color: var(--color-text-primary);
+}
+
+[data-theme='light'] .ft__link,
+[data-theme='light'] .ft__label,
+[data-theme='light'] .ft__description {
+  color: var(--color-text-secondary);
+}
+
+[data-theme='light'] .ft__bottom {
+  color: color-mix(in oklab, var(--color-text-secondary) 80%, transparent);
+}

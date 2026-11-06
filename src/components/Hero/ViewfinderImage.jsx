@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'framer-motion'
 import { HERO_IMAGE } from '@/data/heroData'
+import { useLanguage } from '@/i18n/useLanguage'
 import './ViewfinderImage.css'
 
 /**
@@ -56,6 +57,7 @@ const formatTimecode = (frames) => {
  * values are motion values — pointer movement never re-renders React.
  */
 export default function ViewfinderImage() {
+  const { t } = useLanguage()
   const reduced = useReducedMotion()
   const frameRef = useRef(null)
   const settleRef = useRef(-1)
@@ -178,7 +180,7 @@ export default function ViewfinderImage() {
             <img
               className="vf__img"
               src={HERO_IMAGE.src}
-              alt={HERO_IMAGE.alt}
+              alt={t.hero.imageAlt}
               width={1260}
               height={1575}
               loading="eager"
@@ -241,7 +243,7 @@ export default function ViewfinderImage() {
         </div>
       </div>
 
-      <figcaption className="vf__note">{HERO_IMAGE.note}</figcaption>
+      <figcaption className="vf__note">{t.hero.imageNote}</figcaption>
     </figure>
   )
 }
