@@ -1,5 +1,11 @@
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../i18n/useLanguage'
+import useImageFallback from '../../hooks/useImageFallback'
+import { GALLERY_IMAGE_FALLBACK } from '../../services/galleryAdapter'
+import {
+  getPortfolioCategoryLabel,
+  getPortfolioCopy,
+} from './portfolioCopy'
 
 const cardVariants = {
   hidden: { autoAlpha: 0, y: 28 },
@@ -18,8 +24,10 @@ const cardVariants = {
  */
 export default function PortfolioCard({ item, onOpen, index }) {
   const { t } = useLanguage()
-  const copy = t.portfolio.items[item.id]
-  const categoryLabel = t.portfolio.categories[item.category]
+  const copy = getPortfolioCopy(item, t)
+  const categoryLabel = getPortfolioCategoryLabel(item, t)
+  const image = useImageFallback(item.thumbnail, GALLERY_IMAGE_FALLBACK)
+  const isVideo = item.type === 'video'
 
   return (
     <motion.li
@@ -35,23 +43,25 @@ export default function PortfolioCard({ item, onOpen, index }) {
         className="portfolio__card"
         onClick={() => onOpen(index)}
         aria-label={
-          item.type === 'video'
+          isVideo
             ? t.portfolio.openVideo(copy.title)
             : t.portfolio.openPhoto(copy.title)
         }
       >
         <img
+          {...image}
           className="portfolio__card-img"
-          src={item.thumbnail}
-          alt={copy.description}
+          alt={copy.description || copy.title}
           loading="lazy"
           decoding="async"
         />
         <span aria-hidden="true" className="portfolio__card-shade" />
-        <span
-          className={`portfolio__card-type${item.type === 'video' ? ' is-video' : ''}`}
-        >
-          {item.type === 'video' ? t.portfolio.video : t.portfolio.photo}
+        <span className={`portfolio__card-type${isVideo ? ' is-video' : ''}`}>
+          {item.isDemoVideo
+            ? t.portfolio.demoVideo
+            : isVideo
+              ? t.portfolio.video
+              : t.portfolio.photo}
         </span>
         <span className="portfolio__card-caption">
           <span className="portfolio__card-title">{copy.title}</span>

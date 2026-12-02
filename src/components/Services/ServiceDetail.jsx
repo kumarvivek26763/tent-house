@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { X, ArrowRight, Check } from 'lucide-react'
 import { getSmoothScroll } from '@/lib/smoothScroll.js'
 import { useLanguage } from '@/i18n/useLanguage'
+import ServiceImage from './ServiceImage.jsx'
 
 /**
  * Expanded service view. While it is mounted, page scrolling is frozen both
@@ -11,7 +12,16 @@ import { useLanguage } from '@/i18n/useLanguage'
  */
 export default function ServiceDetail({ service, onClose }) {
   const { t } = useLanguage()
-  const copy = t.services.items[service.id]
+  const title = service.title || t.services.untitled
+  const gallery = Array.isArray(service.gallery) ? service.gallery : []
+  const features = [
+    service.priceLabel
+      ? t.services.startingPrice(service.priceLabel)
+      : null,
+    service.category
+      ? t.services.categoryLabel(service.category)
+      : null,
+  ].filter(Boolean)
 
   useEffect(() => {
     const smooth = getSmoothScroll()
@@ -71,27 +81,30 @@ export default function ServiceDetail({ service, onClose }) {
               layoutId={`service-photo-${service.id}`}
               className="services__detail-photo-wrap"
             >
-              <img
+              <ServiceImage
+                key={service.image ?? 'fallback'}
                 className="services__detail-photo"
                 src={service.image}
-                alt={t.services.fullVenueView(copy.title)}
+                alt={t.services.fullVenueView(title)}
                 loading="lazy"
                 decoding="async"
               />
             </motion.div>
 
-            <div className="services__detail-gallery">
-              {service.gallery.map((src, i) => (
-                <img
-                  key={src + i}
-                  className="services__detail-thumb"
-                  src={src}
-                  alt={t.services.galleryPhoto(copy.title, i + 1)}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ))}
-            </div>
+            {gallery.length > 0 && (
+              <div className="services__detail-gallery">
+                {gallery.map((src, i) => (
+                  <ServiceImage
+                    key={src + i}
+                    className="services__detail-thumb"
+                    src={src}
+                    alt={t.services.galleryPhoto(title, i + 1)}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="services__detail-body">
@@ -103,22 +116,26 @@ export default function ServiceDetail({ service, onClose }) {
               id={`service-title-${service.id}`}
               className="services__detail-title"
             >
-              {copy.title}
+              {title}
             </h3>
 
-            <p className="services__detail-copy">{copy.description}</p>
+            {service.description && (
+              <p className="services__detail-copy">{service.description}</p>
+            )}
 
-            <ul className="services__detail-features">
-              {copy.features.map((feature) => (
-                <li key={feature} className="services__detail-feature">
-                  <Check
-                    className="services__detail-feature-icon"
-                    aria-hidden="true"
-                  />
-                  {feature}
-                </li>
-              ))}
-            </ul>
+            {features.length > 0 && (
+              <ul className="services__detail-features">
+                {features.map((feature) => (
+                  <li key={feature} className="services__detail-feature">
+                    <Check
+                      className="services__detail-feature-icon"
+                      aria-hidden="true"
+                    />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div className="services__detail-actions">
               <a className="services__detail-cta" href="#contact">

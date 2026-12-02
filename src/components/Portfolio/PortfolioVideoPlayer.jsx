@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useLanguage } from '../../i18n/useLanguage'
+import useImageFallback from '../../hooks/useImageFallback'
+import { GALLERY_IMAGE_FALLBACK } from '../../services/galleryAdapter'
+import { getPortfolioCopy } from './portfolioCopy'
 
 /**
  * PORTFOLIO — VIDEO PLAYER
@@ -13,17 +16,25 @@ import { useLanguage } from '../../i18n/useLanguage'
  */
 export default function PortfolioVideoPlayer({ item }) {
   const { t } = useLanguage()
+  const copy = getPortfolioCopy(item, t)
+  const poster = useImageFallback(item.thumbnail, GALLERY_IMAGE_FALLBACK)
   const videoRef = useRef(null)
 
   useEffect(() => {
     const video = videoRef.current
+    if (!video) return undefined
+
+    /* Re-apply the source after React StrictMode's development-only
+       setup -> cleanup -> setup cycle, which would otherwise leave the
+       attribute blanked by the cleanup below. */
+    video.src = item.mediaUrl
+
     return () => {
-      if (!video) return
       video.pause()
-      video.src = ''
+      video.removeAttribute('src')
       video.load()
     }
-  }, [])
+  }, [item.mediaUrl])
 
   return (
     <video
@@ -32,8 +43,8 @@ export default function PortfolioVideoPlayer({ item }) {
       controls
       playsInline
       preload="none"
-      poster={item.thumbnail}
-      aria-label={t.portfolio.items[item.id].title}
+      poster={poster.src}
+      aria-label={copy.title}
       src={item.mediaUrl}
     >
       {t.portfolio.videoFallback}

@@ -10,16 +10,29 @@ export default function BookingFormField({
   required,
   optionalLabel,
   error,
+  isGroup = false,
   children,
 }) {
+  const labelContent = (
+    <>
+      {label}
+      {!required && (
+        <span className="cb__label-optional">{optionalLabel}</span>
+      )}
+    </>
+  )
+
   return (
     <div className={`cb__field${error ? ' has-error' : ''}`}>
-      <label className="cb__label" htmlFor={id}>
-        {label}
-        {!required && (
-          <span className="cb__label-optional">{optionalLabel}</span>
-        )}
-      </label>
+      {isGroup ? (
+        <span id={`${id}-label`} className="cb__label">
+          {labelContent}
+        </span>
+      ) : (
+        <label className="cb__label" htmlFor={id}>
+          {labelContent}
+        </label>
+      )}
       {children}
       {error && (
         <p id={`${id}-error`} className="cb__error" role="alert">

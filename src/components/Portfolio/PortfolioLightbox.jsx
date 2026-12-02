@@ -3,6 +3,13 @@ import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { getSmoothScroll } from '../../lib/smoothScroll'
 import { useLanguage } from '../../i18n/useLanguage'
+import useImageFallback from '../../hooks/useImageFallback'
+import { GALLERY_IMAGE_FALLBACK } from '../../services/galleryAdapter'
+import {
+  getPortfolioCategoryLabel,
+  getPortfolioCopy,
+  getPortfolioKind,
+} from './portfolioCopy'
 import PortfolioVideoPlayer from './PortfolioVideoPlayer'
 
 const panel = {
@@ -34,7 +41,9 @@ const media = {
  */
 export default function PortfolioLightbox({ item, onClose, onPrev, onNext }) {
   const { t } = useLanguage()
-  const copy = t.portfolio.items[item.id]
+  const copy = getPortfolioCopy(item, t)
+  const categoryLabel = getPortfolioCategoryLabel(item, t)
+  const image = useImageFallback(item.mediaUrl, GALLERY_IMAGE_FALLBACK)
   const closeRef = useRef(null)
 
   /* Scroll lock — identical approach to ServiceDetail: stop Lenis, freeze
@@ -105,9 +114,9 @@ export default function PortfolioLightbox({ item, onClose, onPrev, onNext }) {
           ) : (
             <motion.img
               key={item.id}
+              {...image}
               className="portfolio__lightbox-img"
-              src={item.mediaUrl}
-              alt={copy.description}
+              alt={copy.description || copy.title}
               variants={media}
               initial="hidden"
               animate="visible"
@@ -134,13 +143,12 @@ export default function PortfolioLightbox({ item, onClose, onPrev, onNext }) {
 
         <figcaption className="portfolio__lightbox-meta">
           <span className="portfolio__lightbox-kind">
-            {t.portfolio.categories[item.category]} —{' '}
-            {item.type === 'video'
-              ? t.portfolio.kindVideo
-              : t.portfolio.kindPhoto}
+            {categoryLabel} — {getPortfolioKind(item, t)}
           </span>
           <h3 className="portfolio__lightbox-title">{copy.title}</h3>
-          <p className="portfolio__lightbox-desc">{copy.description}</p>
+          {copy.description && (
+            <p className="portfolio__lightbox-desc">{copy.description}</p>
+          )}
         </figcaption>
       </motion.figure>
     </motion.div>

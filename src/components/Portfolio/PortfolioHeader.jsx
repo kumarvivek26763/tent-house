@@ -60,7 +60,7 @@ export default function PortfolioHeader() {
     <header ref={rootRef} className="portfolio__header">
       <span aria-hidden="true" className="portfolio__rule" />
       <p className="portfolio__eyebrow">{t.portfolio.eyebrow}</p>
-      <h2 className="portfolio__heading">
+      <h2 id="portfolio-heading" className="portfolio__heading">
         {t.portfolio.headingLines.map((line, index) => (
           <span key={index} className="portfolio__heading-line">
             {line}

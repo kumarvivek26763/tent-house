@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { PORTFOLIO_CATEGORIES } from '../../hooks/usePortfolioFilters'
 import { useLanguage } from '../../i18n/useLanguage'
 
 /**
@@ -7,7 +6,7 @@ import { useLanguage } from '../../i18n/useLanguage'
  * Category buttons; the active one carries a sliding hairline underline
  * (shared layoutId so it glides between buttons instead of popping).
  */
-export default function PortfolioFilters({ active, onSelect }) {
+export default function PortfolioFilters({ categories, active, onSelect }) {
   const { t } = useLanguage()
 
   return (
@@ -16,7 +15,7 @@ export default function PortfolioFilters({ active, onSelect }) {
       role="group"
       aria-label={t.portfolio.filtersAria}
     >
-      {PORTFOLIO_CATEGORIES.map((category) => {
+      {categories.map((category) => {
         const isActive = category === active
         return (
           <button
@@ -26,7 +25,7 @@ export default function PortfolioFilters({ active, onSelect }) {
             aria-pressed={isActive}
             onClick={() => onSelect(category)}
           >
-            {t.portfolio.categories[category]}
+            {t.portfolio.categories[category] ?? category}
             {isActive && (
               <motion.span
                 layoutId="portfolio-filter-underline"

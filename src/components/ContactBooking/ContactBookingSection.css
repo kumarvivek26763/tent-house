@@ -353,8 +353,9 @@
   min-width: 0;
 }
 
-/* Full-width fields: location + message span both lanes */
+/* Full-width fields: location, services + message span both lanes */
 .cb__field:has(#CB-eventLocation),
+.cb__field:has(.cb__service-picker),
 .cb__field:has(#CB-message) {
   grid-column: 1 / -1;
 }
@@ -438,6 +439,138 @@
   color: rgb(224 152 152);
 }
 
+.cb__input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Service selection */
+
+.cb__service-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.65rem;
+}
+
+.cb__service-hint {
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(163, 163, 163, 0.7);
+}
+
+.cb__service-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.6rem;
+}
+
+.cb__service-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid
+    color-mix(in oklab, var(--color-blush-200) 16%, transparent);
+  border-radius: 8px;
+  background: rgb(10 7 8 / 0.35);
+  cursor: pointer;
+  transition: border-color 0.35s var(--ease-cinema), background-color 0.35s var(--ease-cinema);
+}
+
+.cb__service-option:hover {
+  border-color: color-mix(in oklab, var(--color-champagne) 40%, transparent);
+}
+
+.cb__service-option:focus-within {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 2px;
+}
+
+.cb__service-option.is-selected {
+  border-color: var(--color-champagne);
+  background: color-mix(in oklab, var(--color-champagne) 8%, transparent);
+}
+
+.cb__service-checkbox {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  accent-color: var(--color-champagne);
+  cursor: pointer;
+}
+
+.cb__service-checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.cb__service-option:has(.cb__service-checkbox:disabled) {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.cb__service-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.cb__service-name {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-blush-200);
+}
+
+.cb__service-price {
+  font-size: 0.6875rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(163, 163, 163, 0.8);
+}
+
+.cb__service-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(163, 163, 163, 0.75);
+}
+
+.cb__service-retry {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid
+    color-mix(in oklab, var(--color-champagne) 45%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-champagne);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.35s var(--ease-cinema), color 0.35s var(--ease-cinema);
+}
+
+.cb__service-retry:hover,
+.cb__service-retry:focus-visible {
+  border-color: var(--color-champagne);
+  color: #ffffff;
+}
+
+.cb__service-retry:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
 /* Actions */
 
 .cb__actions {
@@ -495,6 +628,19 @@
   outline-offset: 3px;
 }
 
+.cb__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cb__submit:disabled:hover {
+  color: var(--color-champagne);
+}
+
+.cb__submit:disabled:hover::before {
+  transform: scaleX(0);
+}
+
 .cb__submit-icon {
   width: 0.85rem;
   height: 0.85rem;
@@ -535,6 +681,16 @@
   outline-offset: 3px;
 }
 
+.cb__continue:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cb__continue:disabled:hover {
+  border-color: color-mix(in oklab, #25d366 35%, transparent);
+  color: var(--color-blush-200);
+}
+
 .cb__continue-icon {
   width: 0.95rem;
   height: 0.95rem;
@@ -546,6 +702,10 @@
   font-weight: 300;
   line-height: 1.6;
   color: var(--color-champagne);
+}
+
+.cb__form-status.is-error {
+  color: rgb(224 152 152);
 }
 
 .cb__actions-note {
@@ -571,7 +731,8 @@
 }
 
 @media (max-width: 640px) {
-  .cb__form-grid {
+  .cb__form-grid,
+  .cb__service-options {
     grid-template-columns: 1fr;
   }
 }
@@ -611,6 +772,8 @@
   .cb__contact-link,
   .cb__whatsapp-option,
   .cb__continue,
+  .cb__service-option,
+  .cb__service-retry,
   .cb__input {
     transition: none;
   }

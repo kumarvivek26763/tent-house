@@ -44,6 +44,7 @@ export const REQUIRED_FIELDS = [
   'eventType',
   'eventDate',
   'eventLocation',
+  'serviceIds',
 ]
 
 /**
@@ -76,6 +77,10 @@ export function validateField(name, value) {
     }
     case 'eventLocation':
       return String(value).trim() ? '' : 'eventLocationRequired'
+    case 'serviceIds':
+      return Array.isArray(value) && value.length > 0
+        ? ''
+        : 'serviceIdsRequired'
     default:
       return ''
   }
